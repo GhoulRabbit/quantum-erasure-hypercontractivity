@@ -1,0 +1,723 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\N}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\HS}[1]{\N{#1}{2}}
+\newcommand{\dlt}{\Delta}
+\newcommand{\di}{\operatorname{diag}}
+\newcommand{\marg}{\operatorname{Tr}_{A}}
+\newcommand{\aux}{\mathrm{aux}}
+\newcommand{\ret}{\mathrm{ret}}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\nn}[1]{\N{#1}{p\to q}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\eps}{\varepsilon}
+\hypersetup{pdftitle={Sharp asymptotics for quantum erasure hypercontractivity},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp asymptotics for quantum erasure\\hypercontractivity\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+15 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+We study the largest retention probability for which all tensor powers of a quantum erasure map contract weighted Schatten $p$-norm into weighted Schatten $q$-norm. Let $m$ be the least eigenvalue of a faithful reference state. For $1<p\le q<\infty$ and $q\ge2$, the threshold is asymptotic to $m^{q/p-1}$ as $m\to0$, $q/p\to\infty$ or $q/p\to1$, uniformly for $p$ bounded away from one. When $p\le2\le q$ this remains true with an arbitrary completely positive map on the other tensor factor. The main estimate separates the dual functional of a marginal from the directions amplified by a small eigenvalue. The one-site norm with an identity factor reduces to two atoms of masses $m$ and $1-m$ for all $1<p\le q<\infty$. We prove exact multiplicativity for real exponents crossing two under a spectral condition that includes every tracial state. For arbitrary states another exact result follows from a general multiplicativity theorem for entrywise positive completely positive maps when $p'$ and $q$ are integers and at least one is even.
+
+\section{How often can a site be retained?}
+
+A rare outcome and a small perturbation of a constant give quite different tests for an erasure channel. Consider a site with $d$ equally likely outcomes. With probability $\eta$ we observe the outcome, and otherwise we see a flag and replace a function by its mean. Applying the $p\to q$ inequality to the indicator of one outcome gives
+\[
+ \frac{\eta}{d}+\frac{1-\eta}{d^q}\le d^{-q/p}.
+\]
+A perturbation of a constant gives $\eta\le(p-1)/(q-1)$. At fixed $p<q$ the first test becomes much stronger as $d$ grows. We show that it gives the correct leading constant even after allowing arbitrary entangled inputs on any number of sites, provided $q\ge2$. A poorly conditioned reference state has the same effect as a large alphabet.
+
+Let $A=\C^d$, $d\ge2$, and let $\sigma$ be a positive definite matrix of trace one. We use ordinary trace and unnormalized Schatten norms. For a matrix $X$ put
+\[
+ \calJ_{\sigma,p}(X)=\sigma^{1/(2p)}X\sigma^{1/(2p)},
+ \qquad \N{X}{p,\sigma}=\N{\calJ_{\sigma,p}(X)}{p}.
+\]
+We use the operator norm at infinity. The erasure map on observables and its output weight are
+\begin{equation}\label{eras}
+ \calE_\sigma(X)= X\oplus\tr(\sigma X),
+ \qquad \omega_\eta=\eta\sigma\oplus(1-\eta).
+\end{equation}
+Thus $\eta$ is the probability of \emph{retention}. We drop a block of zero weight at either endpoint. For $\sigma=I/d$, the $q$th power of the output norm on $n$ sites is
+\[
+ \sum_{R\subseteq[n]}\eta^{|R|}(1-\eta)^{n-|R|}
+ d^{-|R|}\tr\left|d^{-|R^c|}\tr_{R^c}X\right|^q .
+\]
+Here $\tr_{R^c}$ traces out the erased sites. The corresponding expression for general $\sigma$ uses the state on those sites and the weighted norm on the retained ones.
+
+Write $a_{p,q}(\sigma)$ for the largest $\eta$ such that
+\begin{equation}\label{power}
+ \N{\calE_\sigma^{\otimes n}(X)}{q,\omega_\eta^{\otimes n}}
+ \le\N{X}{p,\sigma^{\otimes n}}
+ \qquad(n\ge1).
+\end{equation}
+For a stronger test put
+\[
+ T_\eta=\calJ_{\omega_\eta,q}\calE_\sigma\calJ_{\sigma,p}^{-1}.
+\]
+When $1<p\le2\le q<\infty$, let $a^\aux_{p,q}(\sigma)$ be the largest $\eta$ such that
+\begin{equation}\label{anc}
+ \nn{T_\eta\otimes\Omega}\le\nn{\Omega}
+\end{equation}
+for every completely positive map $\Omega$ between finite matrix algebras. Both norms in \eqref{anc} are induced by ordinary Schatten norms. Direct sums of output algebras embed as block diagonal matrices. Iteration gives $a^\aux_{p,q}\le a_{p,q}$. The admissible sets are closed intervals starting at zero, as verified in Section~\ref{prelim}.
+
+\begin{theorem}\label{main}
+Let $m=\lambda_{\min}(\sigma)$, $1<p\le q<\infty$ and $q\ge2$. For $v=\min(p,2)$,
+\begin{equation}\label{twoside}
+ \left(1-e^{-3(v-1)/(11v)}\right)m^{q/p-1}
+ \ \le\ a_{p,q}(\sigma)\
+ \le\ \frac{m^{q/p}-m^q}{m-m^q}\ \le\ m^{q/p-1}.
+\end{equation}
+The constant on the left can be replaced by $1-e^{-1/4}$ if $p\ge2$. For every $p_0>1$, uniformly over $p\ge p_0$ and all reference states in all finite dimensions,
+\begin{equation}\label{asy}
+ \frac{a_{p,q}(\sigma)}{m^{q/p-1}}\longrightarrow 1
+ \quad\text{if}\quad
+ m\to0,\quad q/p\to\infty,\quad\text{or}\quad q/p\to1 .
+\end{equation}
+All assertions remain valid for $a^\aux_{p,q}$ when $p\le2\le q$.
+\end{theorem}
+
+The upper bound comes from a rank-one spectral projection of mass $m$. The lower bounds allow distinct states and retention probabilities on different sites. In particular, when $p\ge2$ it suffices to impose at each site the auxiliary condition at exponents $2$ and $2q/p$. We give an explicit bound sharper than the left side of \eqref{twoside} in Proposition~\ref{explicit}.
+
+Our second result describes the norm beyond the contractive region. Write
+\[
+ \mathfrak n_{p,q}(m,\eta)=
+ \max_{\substack{x,y\ge0\\m x^p+(1-m)y^p=1}}
+ \left\{\eta[m x^q+(1-m)y^q]+(1-\eta)[m x+(1-m)y]^q\right\}^{1/q}.
+\]
+
+\begin{theorem}\label{integer}
+For all $1<p\le q<\infty$ and any finite-dimensional identity map,
+\[
+ \nn{T_\eta\otimes\id}=\nn{T_\eta}=\mathfrak n_{p,q}(m,\eta).
+\]
+For every completely positive map $\Omega$ we have
+\begin{equation}\label{exactint}
+ \nn{T_\eta\otimes\Omega}=\mathfrak n_{p,q}(m,\eta)\,\nn{\Omega}
+\end{equation}
+in either of the following cases.
+\begin{enumerate}
+\item $p'=p/(p-1)$ and $q$ are integers at least two, at least one of them even.
+\item $1<p\le2\le q$, $p<q$. Let $b$ be the third smallest eigenvalue of $\sigma$, counting multiplicity. When $m$ occurs at least three times use instead the next distinct eigenvalue above $m$. In either convention set $b=+\infty$ if the specified eigenvalue is absent. Assume
+\begin{equation}\label{sepcond}
+ \frac{b}{m}\ge\frac14\left(\frac{q-1}{p-1}\right)^{pq/(q-p)}.
+\end{equation}
+\end{enumerate}
+In both cases the two thresholds equal the classical two-atom threshold. In particular \eqref{exactint} holds for every tracial state when $p\le2\le q$.
+\end{theorem}
+
+\subsection{The erasure problem and earlier results}
+
+Bao, Dong, Ou and Yao \cite[Eq.~(10), Section~1.3]{bao} studied \eqref{power} for a uniform qubit. Their Questions~1 and~3 ask about exponents above two and tensorization in higher dimension. Question~4 asks more generally about nonstationary weights. We treat the pair of input and output weights in \eqref{eras}. Dong, Gao, Ou, Yao and Zhou \cite[Section~1.4]{dong} singled out erasure as a further tensorization problem after their work on depolarization.
+
+The scalar obstruction matters already in dimension two. Nair and Wang \cite[Theorem~3]{nair} identify the range in which the correlation bound is attained for a uniform binary erasure channel. At $\eta=(p-1)/(q-1)$ the condition is $q\le2p+2$. Yu \cite{yu} pointed out the resulting failure of the unrestricted crossing assertion in \cite[Theorems~1.2 and~3.2, Case~1]{bao} and established the corrected qubit result using the actual one-bit condition. For instance, at $(p,q,\eta)=(2,8,1/7)$ the indicator of one bit value gives
+\[
+ \frac{1}{14}+\frac{6}{7\cdot 2^8}=\frac{67}{896}>\frac{56}{896}=2^{-4}.
+\]
+Yu also proved the two-qubit reduction for general exponents, bounds on both sides of exponent two and local estimates at the classical boundary. In particular the transfer from $(2,2q/p)$ to $(p,q)$ for $p>2$ has a qubit precedent in \cite{yu}.
+
+For real exponents crossing two, the tracial case of \eqref{exactint} follows directly from Fang's block comparison \cite[Theorem~3.1 and Appendix~B]{fang}. We combine this comparison on the lowest eigenspace with a quadratic estimate between eigenspaces to obtain the separated case. For arbitrary spectra, Section~\ref{majsec} gives a different method. King, Nathanson and Ruskai \cite[Theorem~2]{knr} proved multiplicativity of entrywise positive maps from two to even integers. The integer moment method also appears in \cite{dong}. We use duality to replace the input exponent two by the conjugate of an even integer, for example $4/3\to3$, and then pass to adjoints.
+
+Our main concern is the uniform estimate \eqref{asy} for real exponents. A direct quadratic estimate on the centered part of the input loses a factor $1/(p-1)$, which persists as $m$ goes to zero. The proof recovers this loss by examining the dual witness for the retained output. The witness can be large only where the functional testing the marginal is small. Section~\ref{separation} makes this separation uniform even for an arbitrarily large auxiliary matrix algebra.
+
+\section{The retained and erased blocks}\label{prelim}
+
+Write $p'=p/(p-1)$ and similarly for other conjugate exponents. Define
+\[
+ \delta=\frac1p-\frac1q,\qquad L=m^{-\delta},\qquad
+ D=\sigma^{-\delta/2}.
+\]
+On matrices over $A\otimes B$ set
+\[
+ P_u Z=\marg[(\sigma^{1/u'}\otimes I)Z],
+ \qquad \calI_u V=\sigma^{1/u}\otimes V .
+\]
+The map $P_u$ is completely positive, since one may distribute the power of $\sigma$ equally on the two sides of $Z$ under the partial trace. It is contractive on $S_u$, by duality with the isometry $\calI_{u'}$. Also $P_u\calI_u=\id$. Suppressing identity factors in products with $D$, we obtain
+\begin{equation}\label{T}
+ (T_\eta\otimes\Omega)Z
+  =\eta^{1/q}Y\oplus (1-\eta)^{1/q}\Omega(P_p Z),
+ \qquad Y=D(\id\otimes\Omega)(Z)D .
+\end{equation}
+The two blocks are linked by $P_q Y=\Omega(P_p Z)$. The $q$th power of the output norm increases weakly with $\eta$, since $P_q$ is contractive on $S_q$. This also proves monotonicity in each coordinate of a tensor product. At $\eta=0$ contractivity follows from $P_p$, and continuity gives closedness. At $p=q$ formula \eqref{T} with $\Omega=\id$ gives sitewise contractivity even with spectators, so $a_{p,p}=1$.
+
+\subsection{Two norm inequalities}
+
+For a completely positive map $\Phi$ it suffices to compute the induced norm on positive semidefinite inputs. Indeed
+\[
+ \begin{pmatrix}|X^*|&X\\ X^*&|X|\end{pmatrix}\ge0 .
+\]
+After applying $\Phi$ to each block, its upper right entry factors as
+$\Phi(|X^*|)^{1/2} K\Phi(|X|)^{1/2}$ with $\N{K}{\infty}\le1$, by the Schur complement and a limit. H\"older's inequality proves the assertion.
+
+For any rectangular array of blocks $X_{ij}$ one has
+\begin{equation}\label{blocks}
+ \sum_{i,j}\N{X_{ij}}{u}^2
+ \begin{cases}
+ \le \N{X}{u}^2,&1\le u\le2,\\
+ \ge \N{X}{u}^2,&2\le u<\infty .
+ \end{cases}
+\end{equation}
+First split a matrix into block rows $R_i$ and use
+$\N{X}{u}^2=\N{\sum_i R_i^*R_i}{u/2}$. Then split each row into blocks using $R_iR_i^*$. Both steps use the triangle inequality for $u\ge2$. For $u<2$ the reverse triangle inequality on positive matrices follows by applying concavity of $\tr H^{u/2}$ to the summands divided by their nonzero $S_{u/2}$ quasinorms, with weights proportional to those quasinorms. In particular, for $p\le2\le q$,
+\begin{equation}\label{stability}
+ \nn{\id\otimes\Omega}=\nn{\Omega}.
+\end{equation}
+This is the stability property of Watrous \cite{watrous}. It follows by using \eqref{blocks} at the output, applying $\Omega$ blockwise and then using \eqref{blocks} at the input. Simple tensors give equality.
+
+We use the Ball--Carlen--Lieb inequality \cite{bcl,rx} in its centered form
+\begin{equation}\label{bcl}
+ \N{H}{u}^2
+ \begin{cases}
+ \ge\N{P_u H}{u}^2+(u-1)\N{H-\calI_u P_u H}{u}^2,&1<u\le2,\\
+ \le\N{P_u H}{u}^2+(u-1)\N{H-\calI_u P_u H}{u}^2,&2\le u<\infty
+ \end{cases}
+\end{equation}
+for $H\ge0$. To see the centering explicitly, put $C=\calI_uP_u H$ and $K=H-C$. The function
+\[
+ t\longmapsto\N{C+tK}{u}^2-(u-1)t^2\N{K}{u}^2
+\]
+is convex for $u\le2$ and concave for $u\ge2$ by the midpoint inequality. Its derivative at zero vanishes since $\tr C^{u-1}K=\tr(P_uH)^{u-1}P_uK=0$. The squared norm has derivative zero at the origin as well. The tangent inequality gives \eqref{bcl}.
+
+\subsection{An explicit threshold}
+
+Assume $1<p\le2\le q$, $p<q$, and fix a completely positive $\Omega$ with $\nn{\Omega}=1$. Take $Z\ge0$ with $\N{Z}{p}=1$. Throughout the proof write
+\begin{equation}\label{components}
+ \begin{aligned}
+ s&=\N{P_p Z}{p}, &Z_0&=Z-\calI_pP_p Z,\\
+ H&=\calI_q\Omega(P_pZ), &B_0&=Y-H=D(\id\otimes\Omega)(Z_0)D.
+ \end{aligned}
+\end{equation}
+In particular $P_qB_0=0$, $0\le s\le1$ and $\N{H}{q}=\N{\Omega(P_p Z)}{q}\le s$. By \eqref{stability} and \eqref{bcl},
+\begin{align}
+ \N{Y}{q}&\le L,\qquad
+ \N{B_0}{q}\le L\N{Z_0}{p}\le L\sqrt{\frac{1-s^2}{p-1}},\label{rough}\\
+ \N{Y}{q}^2&\le s^2+(q-1)\N{B_0}{q}^2 .\label{rough2}
+\end{align}
+
+\begin{proposition}\label{explicit}
+For $1<p\le2\le q<\infty$ and $p<q$, set
+\[
+ C=\frac{q-1}{p-1},\qquad
+ t_*=\frac{(C-1)L^2}{CL^2-1},\qquad
+ \eta_*=\frac{1-t_*^{q/2}}{L^q-t_*^{q/2}} .
+\]
+Then $a^\aux_{p,q}(\sigma)\ge\eta_*$.
+\end{proposition}
+\begin{proof}
+For $t=s^2$ the $q$th power in \eqref{T} is bounded by
+\[
+ \eta \min\{L^q,[t+CL^2(1-t)]^{q/2}\}+(1-\eta)t^{q/2}.
+\]
+The minimum changes branch at $t_*\in(0,1)$. The expression increases up to $t_*$ and is convex on $[t_*,1]$. Its endpoint values there are at most one exactly when $\eta\le\eta_*$.
+\end{proof}
+
+For later use observe that
+\begin{equation}\label{tstar}
+ \frac q2(1-t_*)=
+ \frac{q}{2}\frac{1-m^{2\delta}}{(q-p)/(p-1)+1-m^{2\delta}}
+ \ \ge\ \frac{3q(p-1)}{8pq+6(p-1)}
+ \ \ge\ \frac{3(p-1)}{11p}.
+\end{equation}
+Here $m\le1/2$ and $1-2^{-2\delta}\ge3\delta/4$ by concavity for $0\le\delta\le1$. When $p=2$, put $u=1-2/q$ to obtain
+\[
+ \frac q2(1-t_*)=\frac{1}{1+u\coth(u\log(1/m)/2)}\ge\frac14 ,
+\]
+since $x\coth x$ is increasing for $x>0$ and $\coth(\log(2)/2)=3$.
+Now $L^q\eta_*\ge 1-t_*^{q/2}\ge 1-\exp[-q(1-t_*)/2]$. This proves the lower bounds of \eqref{twoside} in the crossing range.
+
+\subsection{The transfer to higher input exponents}\label{transfer}
+
+Let $2<p\le q<\infty$ and put $k=2q/p$. For states $\sigma_i$ with retention probabilities $\eta_i$, write $\Phi=\bigotimes_i\calE_{\sigma_i}$, $\rho=\bigotimes_i\sigma_i$ and $\omega=\bigotimes_i\omega_{\eta_i}$. Weighted interpolation gives
+\begin{equation}\label{interp}
+ \nn{\calJ_{\omega,q}\Phi\calJ_{\rho,p}^{-1}}
+ \ \le\ \N{\calJ_{\omega,k}\Phi\calJ_{\rho,2}^{-1}}{2\to k}^{2/p}.
+\end{equation}
+Indeed, on $0\le\Re z\le1$ apply Schatten interpolation to the analytic family
+\[
+ X\longmapsto\omega^{z/(2k)}
+ \Phi\!\left(\rho^{-z/4}X\rho^{-z/4}\right)\omega^{z/(2k)} .
+\]
+At the left boundary unital complete positivity gives operator norm one. At the right boundary imaginary powers are unitary on both sides, so the $2\to k$ norm is the right-hand norm in \eqref{interp}. Evaluation at $z=2/p$ proves the estimate. For completeness the usual three-lines proof takes unit test matrices $X=U|X|$ in $S_p$ and $V=W|V|$ in $S_{q'}$, inserts $U|X|^{pz/2}$ for the input and pairs the result by trace with $|V|^{q'(1-z/k)}W^*$. Powers vanish on the kernels. The boundary test norms are one by construction.
+
+In particular $a_{p,q}\ge a^\aux_{2,k}$, with the convention $a^\aux_{2,2}=1$. Since $k/2-1=q/p-1$, this proves the remaining lower bound in \eqref{twoside} and reduces \eqref{asy} entirely to the crossing range.
+
+\section{Separating the dual witnesses}\label{separation}
+
+Here is the main improvement over \eqref{rough}. The estimate is uniform in the auxiliary map and both its dimensions. In particular it can be iterated through arbitrarily many tensor factors.
+
+\begin{proposition}\label{center}
+In the notation of \eqref{components}, fix $p_0>1$ and take $p_0\le p\le2\le q<\infty$. Then
+\begin{equation}\label{fine}
+ \N{B_0}{q}\le (1+o(1))L\sqrt{1-s^2}
+ \qquad (m\to0).
+\end{equation}
+\end{proposition}
+
+To explain why the factor $(p-1)^{-1/2}$ disappears, first ignore the auxiliary map. In the eigenbasis of $\sigma$, testing the marginal uses the diagonal matrix $\sigma^{1/p'}$. Testing $Y/L$ uses a matrix multiplied in row $i$ and column $j$ by $(m/\pi_i)^{\delta/2}$ and $(m/\pi_j)^{\delta/2}$, where $\pi_i$ are the eigenvalues of $\sigma$. On small eigenvalues the first matrix is small. On large eigenvalues the second is small. Their overlap must be measured in a trace norm which also sees how the witnesses distribute their mass over the auxiliary system.
+
+We first give two elementary estimates for Hermitian matrices. For $h>2$ and $F(t)=\tr |M+tN|^h$, one has
+\begin{equation}\label{hessian}
+ 0\le F''(t)\le 2h(h-1)\tr |M+tN|^{h-2}N^2 .
+\end{equation}
+Indeed, in an eigenbasis of $M+tN$ with eigenvalues $\lambda_i$, the second derivative is
+\[
+ \sum_{i,j}\frac{f'(\lambda_i)-f'(\lambda_j)}{\lambda_i-\lambda_j}
+ |N_{ij}|^2,\qquad f(x)=|x|^h ,
+\]
+with the continuous value on the diagonal. This follows by differentiating monomials under the trace and approximating $f''$ uniformly by polynomials on compact intervals, integrating twice. The divided difference lies between zero and $h(h-1)(|\lambda_i|^{h-2}+|\lambda_j|^{h-2})$.
+
+\begin{lemma}\label{gram}
+Suppose $r$ varies over a compact subset of $(2,\infty)$, $U\ge0$, $V=V^*$, $\N{U}{r}=1$ and $\N{V}{r}\le1+o(1)$. Assume that
+\[
+ \tr U^{r-1}V=0,\qquad
+ \N{U^{(r-2)/2}V}{2}=o(1),\qquad \N{UV}{r/2}=o(1).
+\]
+Then uniformly for $a,b\ge0$ one has
+\begin{equation}\label{gramest}
+ \N{aU+bV}{r}^2\le a^2+(1+o(1))b^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By homogeneity take $a=1$, the case $a=0$ being immediate. First suppose $b$ is bounded away from zero, possibly tending to infinity. The block row $[U\ \ bV]$ and its adjoint yield
+\begin{align*}
+ \N{U+bV}{r}^2
+ &\le \N{U^2+b^2V^2}{r/2}+2b\N{UV}{r/2}\\
+ &=\N{\begin{pmatrix}U^2&bUV\\ bVU&b^2V^2\end{pmatrix}}{r/2}
+    +2b\N{UV}{r/2}\\
+ &\le(1+b^r\N{V}{r}^r)^{2/r}+4b\N{UV}{r/2}\\
+ &\le1+b^2\N{V}{r}^2+o(b^2).
+\end{align*}
+This proves \eqref{gramest} in that range. For small $b$ a linear error, even with a vanishing coefficient, would spoil the estimate.
+
+Suppose then that $b\to0$. Uniformly for $0\le t\le b$,
+\begin{equation}\label{continuity}
+ \N{|U+tV|^{r-2}-U^{r-2}}{r/(r-2)}=o(1).
+\end{equation}
+To verify this, let $A=(U+tV)^2$, $C=U^2$. H\"older gives $\N{A-C}{r/2}=O(b)$. Choose a fixed integer $\ell$ so that $\theta=(r-2)/(2\ell)\le1$ throughout the given compact set. Ando's inequality \cite{ando,ricard} gives
+\[
+ \N{A^\theta-C^\theta}{r/(2\theta)}
+ \le\N{A-C}{r/2}^{\theta}.
+\]
+The exponent $\theta$ is bounded below by a positive constant. Telescoping the difference of the $\ell$th powers and applying H\"older proves \eqref{continuity}. It follows that
+\[
+ \tr |U+tV|^{r-2}V^2
+ =\N{U^{(r-2)/2}V}{2}^2+o(1)=o(1).
+\]
+Use \eqref{hessian} for $F(t)=\tr|U+tV|^r$ and $F'(0)=0$ to get $F(b)=1+o(b^2)$. This proves the assertion along every sequence with $b\to0$. Every sequence admits a subsequence of one of the two types considered, which gives uniformity.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{center}]
+If $p\to2$, the claim follows from \eqref{rough}. It suffices by subsequences to treat $p_0\le p\le2-\eps$ for fixed $\eps>0$. Thus $r=p'$ stays in a compact subset of $(2,\infty)$ and $\delta$ is bounded below. Choose $U_B\ge0$ with $\N{U_B}{r}=1$ and $\tr U_B P_p Z=s$. Choose $W=W^*$ with $\N{W}{q'}=1$ and $\tr W B_0=\N{B_0}{q}$. Define
+\begin{equation}\label{UV}
+ U=\sigma^{1/r}\otimes U_B,\qquad
+ V_0=L^{-1}D(\id\otimes\Omega^*)(W)D,\qquad
+ V=V_0-\calI_r P_r V_0 .
+\end{equation}
+The adjoint uses ordinary trace duality. We have
+\[
+ \tr ZU=s,\qquad \tr ZV=L^{-1}\N{B_0}{q},
+ \qquad \tr U^{r-1}V=0.
+\]
+Indeed $(\calI_p P_p)^*=\calI_r P_r$ and $P_rV=0$. By \eqref{stability}, $\N{V_0}{r}\le1$. Moreover
+\[
+ P_rV_0=L^{-1}\Omega^* P_{q'}W,\qquad
+ \N{\calI_rP_r V_0}{r}\le L^{-1}=m^\delta .
+\]
+In this identity the powers of $\sigma$ combine by $1/p-\delta=1/q$.
+
+Put $\beta=(r-2)/2$. For $0<c\le\beta$ we claim
+\begin{equation}\label{overlap}
+ \N{U^c V_0}{r/(1+c)}\le m^{\min(c/r,\delta/2)}.
+\end{equation}
+The norm exponent on the left is at least two. In the eigenbasis of $\sigma$, its $(i,j)$ block is
+\[
+ \pi_i^{c/r}(m/\pi_i)^{\delta/2}(m/\pi_j)^{\delta/2}
+ \ U_B^c\Omega^*(W_{ij}).
+\]
+The scalar factor is at most $m^{\min(c/r,\delta/2)}$, by maximizing over $m\le\pi_i,\pi_j\le1$. H\"older and $\N{\Omega^*}{q'\to r}=1$ bound the norm of the matrix factor by $\N{W_{ij}}{q'}$. Applying \eqref{blocks} twice proves \eqref{overlap} since $q'\le2$. Replacing $V_0$ by $V$ costs at most $m^\delta$ by H\"older.
+
+Taking $c=\beta$ gives $\N{U^\beta V}{2}=o(1)$. If $r\ge4$ take $c=1$ to obtain $\N{UV}{r/2}=o(1)$. For $2<r<4$, interpolate $U^z V$ between $\Re z=\beta$ in $S_2$ and $\Re z=r-1$ in $S_1$. At the latter boundary H\"older gives the bound $1+o(1)$. At $z=1$ the weight of the $S_2$ estimate is $2(r-2)/r$, bounded away from zero. This gives the same conclusion. All powers may be taken on the support of $U$.
+
+Lemma~\ref{gram} and trace duality now give, for all $a,b\ge0$,
+\[
+ a s+b L^{-1}\N{B_0}{q}
+ =\tr Z(aU+bV)\le\sqrt{a^2+(1+o(1))b^2}.
+\]
+Taking the dual Euclidean norm proves \eqref{fine}.
+\end{proof}
+
+\section{The asymptotic threshold}\label{proofasy}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The upper bound follows by inserting the spectral projection of a unit eigenvector of mass $m$ into \eqref{power} with $n=1$. In view of Section~\ref{transfer}, it remains to prove the asymptotic lower bound for \eqref{anc} with $p_0\le p\le2\le q$ and $p<q$. We retain the normalization and notation of \eqref{components}.
+
+First suppose $q/p\to1$. Then $p,q\to2$. In the formula
+\[
+ L^q\eta_*=\frac{1-t_*^{q/2}}{1-t_*^{q/2}/L^q}
+\]
+the numerator stays bounded away from zero by \eqref{tstar}. If $m$ is bounded away from zero, $L^q\to1$. If $m\to0$, then
+\[
+ \frac{1-m^{2\delta}}{\delta}\to\infty
+\]
+since $1-e^{-x}\ge x/(1+x)$ for $x\ge0$ and $\delta\to0$. Equation~\eqref{tstar} gives $t_*\to0$ in this case. Either alternative suffices by subsequences.
+
+For the other limits, $s=1$ gives $B_0=0$ by \eqref{rough} and the required inequality is immediate. For $s<1$ it suffices to show that
+\begin{equation}\label{target}
+ R=\frac{\N{Y}{q}^q-s^q}{L^q(1-s^q)}\ \le\ 1+o(1)
+\end{equation}
+uniformly. Indeed the erased block has norm at most $s$ before weighting. A useful estimate for $q>2$ is
+\begin{equation}\label{upperR}
+ R\le\frac{q(q-1)}{p-1}
+ \left(\frac{s}{L}+\sqrt{\frac{1-s^2}{p-1}}\right)^{q-2}.
+\end{equation}
+To verify it, apply \eqref{hessian} to $F(t)=\tr |H+tB_0|^q$. We have $F(0)\le s^q$ and $F'(0)=0$ since $P_qB_0=0$. By H\"older,
+\[
+ F''(t)\le 2q(q-1)(s+\N{B_0}{q})^{q-2}\N{B_0}{q}^2
+ \qquad(0\le t\le1).
+\]
+Integrate and use \eqref{rough} and $1-s^2\le1-s^q$.
+
+If $q/p\to\infty$, then $q\to\infty$. Since $1/L\le2^{-1/2+1/q}$, choose fixed $s_0<1$ close enough to one that the parenthesis in \eqref{upperR} is at most some $\gamma<1$ for $s\ge s_0$ and all sufficiently large $q$. In that range $R\to0$ uniformly. For $s\le s_0$, $\N{Y}{q}\le L$ gives $R\le(1-s_0^q)^{-1}$.
+
+Finally let $m\to0$. The preceding argument covers unbounded $q$ along subsequences tending to infinity. Pass to a subsequence with $q\to q_*\in[2,\infty)$ and $s\to s_*\in[0,1]$. If $q_*=2$, use the mean value inequality on $x^{q/2}$ up to $x=L^2$, then \eqref{rough2} and Proposition~\ref{center}, to get
+\[
+ R\le\frac q2 L^{-2}\frac{(\N{Y}{q}^2-s^2)_+}{1-s^q}
+ \le\frac q2(q-1)(1+o(1)).
+\]
+If $q_*>2$, then $L\to\infty$. For $s_*=1$ the right side of \eqref{upperR} tends to zero. For $s_*<1$, use $\N{Y}{q}\le s+\N{B_0}{q}$ and Proposition~\ref{center} to conclude that
+\[
+ \limsup R\le \frac{(1-s_*^2)^{q_*/2}}{1-s_*^{q_*}}\le1 .
+\]
+This proves \eqref{target} in all remaining cases and completes the proof.
+\end{proof}
+
+The same estimates determine the norm at every retention probability to leading order. The formulation below keeps the relative error outside the $q$th power, where uniformity for large $q$ matters.
+
+\begin{corollary}\label{profile}
+Let $N_n=\N{T_\eta^{\otimes n}}{p\to q}$. In the regimes of \eqref{asy},
+\[
+ (N_n)^{q/n}=(1+o(1))\max\{1,\eta m^{1-q/p}\}
+\]
+uniformly for $n\ge1$ and $0\le\eta\le1$. If $p\le2\le q$, one can replace $N_n$ by $\nn{T_\eta^{\otimes n}\otimes\Omega}$ for any completely positive $\Omega$ with $\nn{\Omega}=1$.
+\end{corollary}
+\begin{proof}
+A constant and the least-mass projection give the lower bound by simple tensors. In the crossing range let $a=a^\aux_{p,q}$. For one site with any auxiliary map of norm one the $q$th power of the norm is convex in $\eta$ by \eqref{T}. It equals one up to $a$ and is bounded by $L^q$ at one. On $[a,1]$ it is bounded by $\eta/a$, since this line majorizes both endpoints by \eqref{twoside}. Iterate the resulting bound $\max\{1,\eta/a\}$. The multiplicative loss after taking the $q/n$ power is at most $1/(aL^q)=1+o(1)$. For $p>2$ use \eqref{interp}, observing that the exponent becomes $k/n$ and $m^{1-k/2}=m^{1-q/p}$.
+\end{proof}
+
+\section{The sharp one-site norm}\label{one}
+
+We prove the first part of Theorem~\ref{integer} without restricting the positions of $p,q$ relative to two. The extra identity factor is useful here. For general maps stability outside the crossing range is a separate issue \cite{watrous}.
+
+\subsection{Reduction to a diagonal matrix}
+
+Let $Z\ge0$ on $A\otimes B$, with eigenvalues $\lambda_\alpha$ and orthonormal eigenvectors $u_\alpha$. Use on $A$ an eigenbasis $e_i$ of $\sigma$, and on $B$ an eigenbasis $f_j$ of $P_p Z$. Set
+\[
+ c_{ij,\alpha}=|\langle e_i\otimes f_j,u_\alpha\rangle|^2 .
+\]
+The matrix $c$, with row index $(i,j)$, is doubly stochastic. The Araki--Lieb--Thirring trace inequality \cite{araki} gives
+\begin{equation}\label{alt}
+ \tr(D Z D)^q\le\tr D^{2q}Z^q
+ =\sum_{i,j,\alpha}\pi_i^{1-q/p}c_{ij,\alpha}\lambda_\alpha^q .
+\end{equation}
+For this instance, interpolate $Z^{qz/2}D^{qz}$ on the strip from the operator norm at $\Re z=0$ to the Hilbert--Schmidt norm at $\Re z=1$. Evaluation at $z=1/q$ gives $\N{Z^{1/2}D}{2q}^{2q}\le\N{Z^{q/2}D^q}{2}^2$. The erased moment is exactly
+\begin{equation}\label{diagmom}
+ \tr(P_p Z)^q=\sum_j
+ \left(\sum_{i,\alpha}\pi_i^{1/p'}c_{ij,\alpha}\lambda_\alpha\right)^q .
+\end{equation}
+The weighted sum of the right sides of \eqref{alt} and \eqref{diagmom} is convex in $c$, so some permutation matrix does at least as well. The diagonal input obtained by this permutation has the same spectrum and attains equality in \eqref{alt}. On such an input the columns $j$ are independent scalar tests, with entries $x_{ij}=\pi_i^{-1/p}Z_{ij,ij}$. Their $q$th powers add at the output and their $p$th powers add at the input. Since $p\le q$, it suffices to optimize one column, and one column attains the norm.
+
+\subsection{Only the least atom is needed}
+
+We include the scalar argument, related to the two-point comparison for simple random variables in \cite{wolff}. Write $\mathbb E$ for expectation with probabilities $\pi_i$. Let $x\ge0$ have $\mathbb E x^p=1$ and $\mathbb E x=s$. We may suppose $p<q$ since the case $p=q$ follows by Jensen's inequality. We have $m^{1-1/p}\le s\le1$, by $x_i\le m^{-1/p}$ and H\"older. At $s=1$ the function is constant. Otherwise choose $a>s$ and $0\le b_0<s$ uniquely by
+\[
+ ma+(1-m)b_0=s,\qquad ma^p+(1-m)b_0^p=1.
+\]
+Indeed $m z^p+(1-m)((s-mz)/(1-m))^p$ increases strictly on $[s,s/m]$, with endpoints bracketing one. Any value $z=x_i\ge s$ occupies mass at least $m$. Keep mass $m$ at $z$ and apply Jensen to the remainder. This bounds the same increasing function by one and proves $x_i\le a$.
+
+On $[0,a]$ there is a majorant of $t^q$ of the form $A t^p+B t+C$ with equality at $a,b_0$. To see this set
+\[
+ R_u(t)=t^u-b_0^u-u b_0^{u-1}(t-b_0).
+\]
+The quotient $R_q/R_p$ is increasing. For $b_0>0$, this follows twice by taking weighted averages of the increasing ratio $q(q-1)t^{q-p}/[p(p-1)]$ of the second derivatives, integrating from $b_0$ to $t$ on either side. The one-sided limits at $b_0$ agree. At $b_0=0$ the quotient is $t^{q-p}$. Thus $R_q(t)\le [R_q(a)/R_p(a)]R_p(t)$, as required. Taking expectations gives
+\[
+ \mathbb E x^q\le ma^q+(1-m)b_0^q.
+\]
+The erased term depends only on $s$. Assign $a$ to a least atom and $b_0$ to all others to attain equality. This proves the one-site formula, including the identity factor.
+
+In particular, for $p<q$ the one-site threshold has the one-dimensional expression
+\begin{equation}\label{twoatom}
+ \inf_{0\le t<1}
+ \frac{[m+(1-m)t^p]^{q/p}-[m+(1-m)t]^q}
+ {m+(1-m)t^q-[m+(1-m)t]^q} .
+\end{equation}
+Here $t=b_0/a$. The limit at $t=1$ is $(p-1)/(q-1)$.
+
+\section{Exact multiplicativity}\label{exact}
+
+\subsection{A scalar majorant for a matrix of blocks}\label{majsec}
+
+Write $\mathsf B_u(X)=(\N{X_{ij}}{u})_{ij}$. An entrywise positive map is a linear map between matrix algebras whose coefficients in some input and output systems of matrix units are real and nonnegative. We fix such bases when they exist. The next argument extends the moment method of King, Nathanson and Ruskai \cite[Theorem~2]{knr}. The point is to make two moment estimates, one at the output and one in the dual of the input space.
+
+For $p<2$ we want a scalar matrix of small Schatten $p$-norm which bounds every entry of $\mathsf B_p(X)$. Even with scalar blocks, the smallest eligible entries can give too large a norm. At $p=4/3$ consider
+\[
+ X=\begin{pmatrix}1&1&0\\0&1&1\\-1&0&1\end{pmatrix},
+ \qquad R=\begin{pmatrix}1&1&2/3\\2/3&1&1\\1&2/3&1\end{pmatrix}.
+\]
+The singular values of $X$, $\mathsf B_p(X)$ and $R$ are respectively $(\sqrt3,\sqrt3,0)$, $(2,1,1)$ and $(8/3,1/3,1/3)$. Thus
+\[
+ \N{\mathsf B_p(X)}p^p=2^{4/3}+2>2\cdot3^{2/3}=\N Xp^p=\N Rp^p .
+\]
+Raising three entries has recovered the required bound. The next lemma shows that this freedom always suffices at a family of exponents.
+
+\begin{lemma}\label{majorant}
+Let $r=p'$ be an even integer. For every rectangular array $X$ of matrix blocks there is a real matrix $R$ satisfying
+\begin{equation}\label{dominate}
+ R_{ij}\ge\N{X_{ij}}p,\qquad \N Rp\le\N Xp .
+\end{equation}
+If $X$ is Hermitian, $R$ can be taken symmetric.
+\end{lemma}
+\begin{proof}
+For any block matrix $W$ and real matrix $V$ with $V_{ij}\ge\N{W_{ij}}r$, one has
+\begin{equation}\label{evenmom}
+ \N Wr^r=\tr(W^*W)^{r/2}\le\tr(V^\top V)^{r/2}=\N Vr^r .
+\end{equation}
+To see this, expand the trace as a sum over alternating row and column indices. H\"older bounds each summand by the product of the corresponding $r$ block norms. The resulting scalar sum is bounded termwise by the expansion on the right.
+
+Assume $X\ne0$. Among the real matrices which dominate $\mathsf B_p(X)$ entrywise, choose $R$ minimizing $\N Rp$. This minimum exists by compactness of bounded sublevel sets. Let $V$ be the gradient of $\N{\cdot}p$ at $R$. For a singular value decomposition $R=U\Lambda H^\top$ we have $V=U(\Lambda/\N Rp)^{p-1}H^\top$, so $\N Vr=1$. Every entry of $R$ can be increased, and those strictly above their lower bounds can also be decreased. Optimality gives
+\[
+ V_{ij}\ge0,\qquad
+ \N Rp=\tr(V^\top R)=\sum_{i,j}V_{ij}\N{X_{ij}}p .
+\]
+Choose $W_{ij}$ of $r$-norm $V_{ij}$ pairing with $X_{ij}$ to give $V_{ij}\N{X_{ij}}p$. By \eqref{evenmom}, $\N Wr\le1$. Thus $\N Rp=\tr(W^*X)\le\N Xp$. For Hermitian $X$, averaging $R$ with its transpose preserves both inequalities.
+\end{proof}
+
+\begin{theorem}\label{ep}
+Suppose $\Phi$ is entrywise positive and $\Phi,\Omega$ are completely positive. If $p'$ and $q$ are integers at least two and at least one of them is even, then
+\begin{equation}\label{epeq}
+ \nn{\Phi\otimes\Omega}=\nn{\Phi}\,\nn{\Omega}.
+\end{equation}
+When both integers are even, \eqref{epeq} holds for every entrywise positive $\Phi$ and arbitrary linear $\Omega$.
+\end{theorem}
+\begin{proof}
+Normalize $\nn{\Omega}=1$, the zero case being immediate. Suppose first that $p'$ is even. For $\N Xp=1$ and $F=(\Phi\otimes\Omega)X$, choose $R$ as in Lemma~\ref{majorant}. The triangle inequality and the signs of the coefficients give
+\[
+ \mathsf B_q(F)_{ij}\le\Phi(R)_{ij} .
+\]
+For even $q$, \eqref{evenmom} gives $\N Fq\le\N{\Phi(R)}q\le\nn{\Phi}$ with no positivity assumption on $X$. For odd $q$, complete positivity allows us to take $X\ge0$ and then $F\ge0$. Expanding the trace in cycles of $q$ blocks and applying H\"older now gives
+\[
+ \N Fq^q=\tr F^q\le\tr\Phi(R)^q\le\N{\Phi(R)}q^q\le\nn{\Phi}^q .
+\]
+The penultimate step is trace H\"older. We never need $R$ to be positive semidefinite.
+
+If $p'$ is odd and $q$ even, apply the result to $\Phi^*,\Omega^*$ at exponents $q'\to p'$. Both positivity properties pass to the adjoint. Duality gives the upper bound in \eqref{epeq}, and simple tensors give the reverse bound in all cases.
+\end{proof}
+
+In an eigenbasis of $\sigma$, \eqref{T} shows that $T_\eta$ is entrywise positive. Theorem~\ref{ep} and Section~\ref{one} give the first case of \eqref{exactint}. The theorem also applies to generalized depolarizing channels in weighted coordinates, since their retained and reset terms have nonnegative coefficients in the same basis.
+
+\subsection{Why the parity condition appears}
+
+The majorant lemma is sharp in its exponent even for positive semidefinite scalar inputs. This is related to the classical minorant problem for Schatten classes \cite{dlq} and the difficulty of reversing a norm compression argument by duality \cite[Section~2]{aud}. We give explicit witnesses because the restriction to positive inputs matters for \eqref{epeq}.
+
+\begin{proposition}\label{parity}
+If $2<r<\infty$ is not an even integer and $p=r/(r-1)$, there is a real positive semidefinite matrix $X$ for which \eqref{dominate} fails with scalar blocks.
+\end{proposition}
+\begin{proof}
+We construct real symmetric $W,V$ with $|W_{ij}|\le V_{ij}$, $V\ge0$ in positive order, and $\N{W_+}r>\N Vr$, where $W_+$ denotes the positive part. Set $X=W_+^{r-1}$. Every real $R$ with $R_{ij}\ge|X_{ij}|$ would then satisfy
+\[
+ \N Vr\N Rp\ge\tr(V^\top R)\ge\tr(WX)
+ =\N{W_+}r \N Xp>\N Vr\N Xp .
+\]
+
+If $r$ is nonintegral, put $n=\lfloor r\rfloor+2$. Let $A$ be the adjacency matrix of the cycle on $n$ vertices, and let $S$ be obtained by negating one edge, in both directions. Take $V=I+tA$, $W=I+tS$ for $0<t<1/2$. Both are positive definite. Closed walks of length less than $n$ traverse every edge an even number of times, counted without orientation. At length $n$ the $2n$ oriented tours with marked initial vertex each change sign. Thus
+\[
+ \tr W^r-\tr V^r=-4n\binom{r}{n}t^n+O(t^{n+1})>0
+\]
+for small $t$, by the convergent binomial series.
+
+For odd integral $r$, let $n=r+2$ and $A$ again be the cycle adjacency matrix. Put $c=2\cos(\pi/n)$, $V=cI+A$, $W=cI-A$. The least eigenvalue of $A$ is $-c$ and its largest is $2$. Thus $V\ge0$ while $W$ has a negative eigenvalue. No odd closed walk has length at most $r$, so $\tr W^r=\tr V^r$. Discarding the negative eigenvalues strictly increases the odd moment of $W$.
+\end{proof}
+
+The proposition concerns the majorant step. Whether \eqref{epeq} extends to further exponents is a separate question.
+
+\subsection{Real exponents and a separated spectrum}
+
+We record the quadratic block bound used in the companion work on depolarization \cite{separated}. We include its proof to specify the constants. For $u>1$ set $c_u=(u-1)2^{2/u-1}$. If $X\ge0$ has blocks indexed by groups $g,h$, then
+\begin{equation}\label{quad}
+ \N{X}{u}^2
+ \ \le\ \left(\sum_g\N{X_{gg}}{u}^u\right)^{2/u}
+       +c_u\sum_{g\ne h}\N{X_{gh}}{u}^2 \qquad (u\ge2),
+\end{equation}
+with the reverse inequality for $1<u\le2$.
+
+For two groups, King's compression theorem \cite[Theorem~1]{king} bounds the norm from above for $u\ge2$ and below for $u\le2$ by the norm of the positive matrix of block norms. Unequal group sizes can be padded with zeros. For a positive scalar matrix with diagonal $x,y$ and off-diagonal $\sqrt w$, write $\lambda_\pm$ for its eigenvalues and $F$ for the square of its Schatten $u$-norm. Differentiating gives
+\[
+ F'(w)=2(u-1)F^{1-u/2}\int_0^1
+ (t\lambda_++(1-t)\lambda_-)^{u-2}\,dt .
+\]
+The average of the $u$th power of the affine function is at most $F^{u/2}/2$ by convexity. Jensen's inequality for the power $(u-2)/u$ now gives $F'(w)\le2c_u$ for $u\ge2$, and the reverse for $u\le2$. Integration and continuity prove \eqref{quad} for two groups.
+
+Split off one group at a time. Inserting a nonnegative increment in $v$ in $(a^{u/2}+v^{u/2})^{2/u}$ increases the result by at most the increment when $u\ge2$ and by at least the increment when $u\le2$. Apply this fact to the remaining diagonal block and \eqref{blocks} to the off-diagonal row. This proves \eqref{quad} by induction.
+
+We now group the first two eigenvalues of $\sigma$ together and leave the others as singletons, unless $m$ occurs at least three times. In the latter case we group the entire lowest eigenspace together and leave the remaining eigenvalues as singletons. Write $G$ for the first group, $h=|G|$, and assume $\nn{\Omega}=1$, $Z\ge0$, $\N Zp=1$.
+
+We claim that there is a positive block diagonal matrix $K$ on $A$ with
+\begin{equation}\label{claim}
+ \N{K_{gg}}p\le\N{Z_{gg}}p,\quad
+ \N{Y_{gg}}q\le\N{(DKD)_{gg}}q,\quad
+ \N{\Omega(P_pZ)}q\le\tr\sigma^{1/p'}K .
+\end{equation}
+Use $K_{ii}=\N{Z_{ii}}p$ on singletons. If $h=2$, put $K_{GG}=\mathsf B_p(Z_{GG})$. This is positive by King's theorem, which gives the input estimate. The output estimate follows by the same theorem at $q$, using $\N{\Omega(Z_{ij})}q\le\N{Z_{ij}}p$. Here increasing nonnegative entries of a positive two-by-two matrix, with the final matrix also positive, increases its Schatten $q$-norm. First increase the diagonal in positive order, then spread the eigenvalues at constant sum by increasing the off-diagonal. The erased norm is bounded by the triangle inequality.
+
+For $h\ge3$, we use Fang's comparison and the argument of \cite[Appendix~B]{fang}. Given an $h\times h$ block array $U$ and $1<r\le2$, write $B=\mathsf B_r(U)$, $n=\HS B$, and let $x_r(U)$ be the unique nonnegative vector $(a,b_0,\ldots,b_0)$ with $a\ge b_0$, Euclidean norm $n$ and sum $\max\{n,\tr B\}$. By \cite[Theorem~3.1]{fang},
+\[
+ \N{x_r(U)}{\ell_r}\le\N Ur .
+\]
+For another array $W$ with the same number of blocks and $1<v\le2$ write $C=\mathsf B_v(W)$. Then
+\[
+ \sum_{i,j}B_{ij}C_{ij}\le x_r(U)\cdot x_v(W).
+\]
+Indeed for nonzero arrays let $\theta,\phi$ be the Frobenius angles of $B,C$ with $I/\sqrt h$. The left side is bounded by $n\HS C\cos(\theta-\phi)$ by orthogonal projection. The corresponding angles of the vectors with the normalized constant vector are clipped from above at $\arccos(1/\sqrt h)$, so their difference decreases in absolute value. Their remaining components are nonnegative multiples of the same vector.
+
+Put $K_{GG}=\di(x_p(Z_{GG}))$. Its trace dominates the sum of the diagonal block norms, so the flag estimate follows since $\sigma_{GG}=mI$. Testing $Y_{GG}$ against $W$ of $q'$-norm one gives
+\[
+ |\tr W^*Y_{GG}|
+ \le m^{-\delta}\, x_p(Z_{GG})\cdot x_{q'}(W)
+ \le m^{-\delta}\N{K_{GG}}q=\N{(DKD)_{GG}}q .
+\]
+This proves \eqref{claim}. In the tracial case $G$ comprises all coordinates and \eqref{claim} already proves the upper bound in \eqref{exactint}.
+
+Applying the lower bound in \eqref{quad} to $Z$ and using \eqref{claim} gives
+\begin{equation}\label{budget}
+ u=\N{K}{p}^2\le1-c_p\sum_{g\ne h}\N{Z_{gh}}{p}^2 .
+\end{equation}
+For $g\ne h$ at least one group has eigenvalues at least $b$. Thus \eqref{stability} gives
+\[
+ \N{Y_{gh}}{q}^2\le(mb)^{-\delta}\N{Z_{gh}}{p}^2.
+\]
+This step is empty if there is only one group. Using \eqref{quad} at the output and then \eqref{budget} gives, for $v=\N{DKD}{q}^2$,
+\begin{equation}\label{qcost}
+ \N{Y}{q}^2\le v+L^2\frac{c_q}{c_p}
+              (m/b)^\delta(1-u)\le v+L^2(1-u).
+\end{equation}
+The last inequality is precisely where condition \eqref{sepcond} enters.
+
+It remains to charge this increment only to the retained block. Since $v\le L^2 u$ and $q/2\ge1$,
+\[
+ [v+L^2(1-u)]^{q/2}-v^{q/2}\le L^q(1-u^{q/2}).
+\]
+Write $N=\mathfrak n_{p,q}(m,\eta)$. The one-site estimate applied to $K$ bounds the contribution of $v^{q/2}$ and the erased block together by $N^q u^{q/2}$. The remaining contribution is at most $\eta L^q(1-u^{q/2})$. The least-mass projection gives $\eta L^q\le N^q$. Summing proves \eqref{exactint}, with equality on simple tensors, and completes the proof of Theorem~\ref{integer}.
+
+\subsection{What remains open}
+
+For spectra with three close but distinct smallest eigenvalues, \eqref{sepcond} can fail. Theorem~\ref{main} controls the relative gap between the one-site threshold and the all-power threshold for small $m$, even in that case. Exact agreement for a general nontracial state remains open here. Even for a uniform qubit the transfer in \eqref{interp} can lose a fixed factor. At $(p,q)=(3,6)$ it gives $\eta\le1/3$ from $(2,4)$, while \eqref{twoatom} permits $2/5$. This is the gap in the three-qubit problem highlighted by Yu \cite{yu}.
+
+\section*{Acknowledgment}
+Zirun Nie set the research objective and asked for a comparison with prior work and careful verification. Astra, an OpenAI Codex assistant, selected the problem, developed the proofs, traced the earlier results, wrote the manuscript and implemented the numerical checks. The checks concern finite examples. The proofs have not been formalized.
+
+\Needspace{10\baselineskip}
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{ando}
+T. Ando,
+\href{https://doi.org/10.1007/BF01418338}{Comparison of norms $|||f(A)-f(B)|||$ and $|||f(|A-B|)|||$},
+\emph{Math. Z.} 197 (1988), 403--409.
+
+\bibitem{araki}
+H. Araki,
+\href{https://doi.org/10.1007/BF01045887}{On an inequality of Lieb and Thirring},
+\emph{Lett. Math. Phys.} 19 (1990), 167--170.
+
+\bibitem{aud}
+K. M. R. Audenaert, \href{https://arxiv.org/abs/math/0702186v2}{On a norm compression inequality for $2\times N$ partitioned block matrices}, arXiv:math/0702186v2 (2007).
+
+\bibitem{bcl}
+K. Ball, E. A. Carlen and E. H. Lieb,
+Sharp uniform convexity and smoothness inequalities for trace norms,
+\emph{Invent. Math.} 115 (1994), 463--482.
+
+\bibitem{bao}
+Z. Bao, Y. Dong, F. Ou and P. Yao,
+\href{https://arxiv.org/abs/2311.14321v2}{Hypercontractivity for quantum erasure channels via variable multipartite log-Sobolev inequality},
+arXiv:2311.14321v2 (2025). Published in \emph{IEEE Trans. Inform. Theory} 71 (2025), 5400--5417. The statements and numbering cited here are those of the preprint.
+
+\bibitem{dlq}
+M. D\'echamps-Gondim, F. Lust-Piquard and H. Queff\'elec,
+\href{https://msp.org/pjm/1985/119-1/pjm-v119-n1-p02-s.pdf}{On the minorant properties in $C_p(H)$}, \emph{Pacific J. Math.} 119 (1985), 89--102.
+
+\bibitem{dong}
+Y. Dong, L. Gao, F. Ou, P. Yao and H. Zhou,
+\href{https://arxiv.org/abs/2606.17729v3}{Dimension-free approximate tensorization of quantum hypercontractivity for qudit depolarizing semigroups},
+arXiv:2606.17729v3 (2026).
+
+\bibitem{fang}
+K. Fang, \href{https://arxiv.org/abs/2610.00187v2}{Entanglement cost of quantum depolarization}, arXiv:2610.00187v2 (2026).
+
+\bibitem{king}
+C. King,
+\href{https://arxiv.org/abs/quant-ph/0302069}{Inequalities for trace norms of $2\times2$ block matrices},
+\emph{Commun. Math. Phys.} 242 (2003), 531--545.
+
+\bibitem{knr}
+C. King, M. Nathanson and M. B. Ruskai,
+\href{https://arxiv.org/abs/quant-ph/0409181}{Multiplicativity properties of entrywise positive maps},
+arXiv:quant-ph/0409181v2 (2004).
+
+\bibitem{nair}
+C. Nair and Y. N. Wang,
+\href{https://chandra.ie.cuhk.edu.hk/pub/papers/HC/BEC.pdf}{Evaluating hypercontractivity parameters using information measures},
+\emph{Proc. IEEE Int. Symp. Inform. Theory} (2016), 570--574.
+
+\bibitem{separated}
+Z. Nie, Sharp tensorization for quantum depolarization with a separated lower spectrum, companion manuscript (15 December 2026), Section~2.
+
+\bibitem{ricard}
+\'E. Ricard, \href{https://arxiv.org/abs/1907.02492}{An extension of inequalities by Ando}, arXiv:1907.02492 (2019).
+
+\bibitem{rx}
+\'E. Ricard and Q. Xu,
+\href{https://arxiv.org/abs/1405.0431}{A noncommutative martingale convexity inequality}, \emph{Ann. Probab.} 44 (2016), 867--882.
+
+\bibitem{watrous}
+J. Watrous,
+\href{https://arxiv.org/abs/quant-ph/0411077}{Notes on super-operator norms induced by Schatten norms},
+\emph{Quantum Inf. Comput.} 5 (2005), 58--68.
+
+\bibitem{wolff}
+P. Wolff,
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/89623}{Hypercontractivity of simple random variables},
+\emph{Studia Math.} 180 (2007), 219--236.
+
+\bibitem{yu}
+Y. Yu, \href{https://doi.org/10.5281/zenodo.24571399}{Hypercontractivity for qubit erasure channels}, Zenodo technical note (26 November 2026), doi:10.5281/zenodo.24571399.
+
+\end{thebibliography}
+\end{document}

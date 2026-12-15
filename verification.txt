@@ -1,0 +1,36 @@
+Python 3.12.14 NumPy 2.3.5 seed 15122026
+Uniform qubit p=2, q=8, eta=1/7, indicator: 67/896 > 1/16
+Maximum positive residuals (rounded to 3 significant digits)
+ALT                       75 3.33e-15
+block polar pairing      120 3.33e-16
+center witness           270 4e-15
+constant                 180 0
+correction               270 0
+dual normalization         1 2.22e-16
+even linear product      144 2.22e-16
+even moment dual         120 2.22e-16
+explicit threshold       540 0
+indicator upper          180 0
+input BCL                540 1.11e-15
+integer flag             270 0
+integer moment           270 1.44e-16
+linear equality           24 0
+majorant gradient          1 8.35e-17
+majorant slack             1 4.42e-17
+orthogonality            270 2.77e-16
+output BCL               540 0
+output identity          540 2.95e-16
+overlap                  540 0
+parity PSD                 6 9.15e-16
+parity dual                6 5.33e-15
+parity strict gap          6 0
+raised entries             1 0
+sampled one site          75 0
+scalar dual bound        120 0
+scalar witness            75 2.08e-15
+strict compression gap     1 0
+tensor power              48 0
+two erasure sampled      408 0
+two erasure witnesses    136 1.33e-15
+weighted stability       540 0
+6318 finite checks passed. The limits are proved analytically.
