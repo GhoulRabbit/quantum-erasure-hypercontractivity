@@ -36,25 +36,28 @@
 \newcommand{\calI}{\mathcal I}
 \newcommand{\calJ}{\mathcal J}
 \newcommand{\eps}{\varepsilon}
-\hypersetup{pdftitle={Sharp asymptotics for quantum erasure hypercontractivity},pdfauthor={Zirun Nie}}
+\newcommand{\EE}{\mathcal U}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\binorm}{\mathfrak n}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\hypersetup{pdftitle={Exact tensorization for weighted quantum erasure},pdfauthor={Zirun Nie}}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp asymptotics for quantum erasure\\hypercontractivity\par}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Exact tensorization for weighted\\quantum erasure\par}
 \vspace{5pt}{\large Zirun Nie\par}
 Qiuzhen College, Tsinghua University\par
-15 December 2026 \quad Version 1.0
+17 December 2026 \quad Version 2.0
 \end{center}
 
 \noindent\textbf{Abstract.}
-We study the largest retention probability for which all tensor powers of a quantum erasure map contract weighted Schatten $p$-norm into weighted Schatten $q$-norm. Let $m$ be the least eigenvalue of a faithful reference state. For $1<p\le q<\infty$ and $q\ge2$, the threshold is asymptotic to $m^{q/p-1}$ as $m\to0$, $q/p\to\infty$ or $q/p\to1$, uniformly for $p$ bounded away from one. When $p\le2\le q$ this remains true with an arbitrary completely positive map on the other tensor factor. The main estimate separates the dual functional of a marginal from the directions amplified by a small eigenvalue. The one-site norm with an identity factor reduces to two atoms of masses $m$ and $1-m$ for all $1<p\le q<\infty$. We prove exact multiplicativity for real exponents crossing two under a spectral condition that includes every tracial state. For arbitrary states another exact result follows from a general multiplicativity theorem for entrywise positive completely positive maps when $p'$ and $q$ are integers and at least one is even.
+A quantum erasure reveals either the input observable or its mean in a prescribed state. We compute its weighted Schatten $p\to q$ norm for $1<p\le2\le q<\infty$, even in tensor product with any linear map between matrix spaces. The answer is the classical norm on two atoms, the smaller of mass equal to the least eigenvalue of the state. For unequal masses we locate the sharp threshold by an equation with a unique nonconstant solution. The proof compares the input and the retained output by two quadratic bounds with different contact points. A monotone quotient of Jensen differences shows that the interval between the contacts cannot raise the norm. For $2<p\le q$ the same comparison after interpolation yields sharp asymptotics. In all three limiting regimes the rank-one test gives a uniform relative equivalent, including when $p$ tends to one.
 
-\section{How often can a site be retained?}
+\section{An observable and its mean}
 
-A rare outcome and a small perturbation of a constant give quite different tests for an erasure channel. Consider a site with $d$ equally likely outcomes. With probability $\eta$ we observe the outcome, and otherwise we see a flag and replace a function by its mean. Applying the $p\to q$ inequality to the indicator of one outcome gives
-\[
- \frac{\eta}{d}+\frac{1-\eta}{d^q}\le d^{-q/p}.
-\]
-A perturbation of a constant gives $\eta\le(p-1)/(q-1)$. At fixed $p<q$ the first test becomes much stronger as $d$ grows. We show that it gives the correct leading constant even after allowing arbitrary entangled inputs on any number of sites, provided $q\ge2$. A poorly conditioned reference state has the same effect as a large alphabet.
+Suppose that a site is retained with probability $\eta$. A flag tells us whether we have seen the observable or only its mean. With several sites the flags are independent. An input may nevertheless correlate the values of the surviving observables across all the possible sets of flags. How large can the output moment be?
+
+Even one site presents a choice. On a two-point space of masses $0.05$ and $0.95$, consider the $3/2\to5/2$ inequality. Testing the indicator of the smaller atom permits retention above $0.125$. Giving the second atom a small positive value brings the threshold below $0.125$. The optimal values are in ratio about $127.07$. We show that the same pair is sharp on a quantum site with eigenvalues $0.05,0.051,0.052,0.847$ and on every tensor power. In particular, the two eigenvalues immediately above $0.05$ can be arbitrarily close to it.
 
 Let $A=\C^d$, $d\ge2$, and let $\sigma$ be a positive definite matrix of trace one. We use ordinary trace and unnormalized Schatten norms. For a matrix $X$ put
 \[
@@ -79,62 +82,64 @@ Write $a_{p,q}(\sigma)$ for the largest $\eta$ such that
  \le\N{X}{p,\sigma^{\otimes n}}
  \qquad(n\ge1).
 \end{equation}
-For a stronger test put
+For each fixed pair of exponents put
 \[
  T_\eta=\calJ_{\omega_\eta,q}\calE_\sigma\calJ_{\sigma,p}^{-1}.
 \]
-When $1<p\le2\le q<\infty$, let $a^\aux_{p,q}(\sigma)$ be the largest $\eta$ such that
-\begin{equation}\label{anc}
- \nn{T_\eta\otimes\Omega}\le\nn{\Omega}
+Every norm of a map will refer to ordinary Schatten norms in these coordinates. For $m=\lambda_{\min}(\sigma)$, let $M_u(r)=1-m+mr^u$, $t(r)=M_1(r)$ and put
+\begin{equation}\label{nformula}
+ F_\eta(r)=\frac{\eta M_q(r)+(1-\eta)t(r)^q}{M_p(r)^{q/p}},
+ \qquad
+ \binorm_{p,q}(m,\eta)^q=\max_{1\le r\le\infty} F_\eta(r).
 \end{equation}
-for every completely positive map $\Omega$ between finite matrix algebras. Both norms in \eqref{anc} are induced by ordinary Schatten norms. Direct sums of output algebras embed as block diagonal matrices. Iteration gives $a^\aux_{p,q}\le a_{p,q}$. The admissible sets are closed intervals starting at zero, as verified in Section~\ref{prelim}.
+Values at infinity are limits. The ratio $r$ assigns the larger value to the smaller atom.
 
 \begin{theorem}\label{main}
-Let $m=\lambda_{\min}(\sigma)$, $1<p\le q<\infty$ and $q\ge2$. For $v=\min(p,2)$,
-\begin{equation}\label{twoside}
- \left(1-e^{-3(v-1)/(11v)}\right)m^{q/p-1}
- \ \le\ a_{p,q}(\sigma)\
- \le\ \frac{m^{q/p}-m^q}{m-m^q}\ \le\ m^{q/p-1}.
+Let $1<p\le2\le q<\infty$ and $0\le\eta\le1$. For every complex linear map $\Omega$ between finite matrix spaces, possibly rectangular,
+\begin{equation}\label{factor}
+ \nn{T_\eta\otimes\Omega}=\binorm_{p,q}(m,\eta)\,\nn{\Omega}.
 \end{equation}
-The constant on the left can be replaced by $1-e^{-1/4}$ if $p\ge2$. For every $p_0>1$, uniformly over $p\ge p_0$ and all reference states in all finite dimensions,
-\begin{equation}\label{asy}
- \frac{a_{p,q}(\sigma)}{m^{q/p-1}}\longrightarrow 1
- \quad\text{if}\quad
- m\to0,\quad q/p\to\infty,\quad\text{or}\quad q/p\to1 .
-\end{equation}
-All assertions remain valid for $a^\aux_{p,q}$ when $p\le2\le q$.
+One can restrict the maximum in \eqref{nformula} to $r=1$ and
+\[
+ r\ge R_p,\qquad L=\frac{1-m}{m},\qquad R_u=L^{2/u}.
+\]
+In particular, different sites may have different states and retention probabilities. The norm of their product is the product of the two-point norms.
 \end{theorem}
 
-The upper bound comes from a rank-one spectral projection of mass $m$. The lower bounds allow distinct states and retention probabilities on different sites. In particular, when $p\ge2$ it suffices to impose at each site the auxiliary condition at exponents $2$ and $2q/p$. We give an explicit bound sharper than the left side of \eqref{twoside} in Proposition~\ref{explicit}.
+Tensoring the scalar test with an extremizer of $\Omega$ gives the lower bound. For the upper bound one must control both possible outputs using the same input. A weighted block inequality at exponent $q$ gives an upper bound for the retained block. Applied at the conjugate exponent $p'=p/(p-1)$ it gives a lower bound for the input norm. On a natural range both bounds agree with two-point moments. The output bound becomes exact at $R_q$, the input bound only at $R_p$. In the example above the two ratios are about $10.54$ and $50.70$. The missing interval is the reason for the comparison in Section~\ref{secants}.
 
-Our second result describes the norm beyond the contractive region. Write
-\[
- \mathfrak n_{p,q}(m,\eta)=
- \max_{\substack{x,y\ge0\\m x^p+(1-m)y^p=1}}
- \left\{\eta[m x^q+(1-m)y^q]+(1-\eta)[m x+(1-m)y]^q\right\}^{1/q}.
-\]
-
-\begin{theorem}\label{integer}
-For all $1<p\le q<\infty$ and any finite-dimensional identity map,
-\[
- \nn{T_\eta\otimes\id}=\nn{T_\eta}=\mathfrak n_{p,q}(m,\eta).
-\]
-For every completely positive map $\Omega$ we have
-\begin{equation}\label{exactint}
- \nn{T_\eta\otimes\Omega}=\mathfrak n_{p,q}(m,\eta)\,\nn{\Omega}
+\begin{theorem}\label{critical}
+For $1<p<q<\infty$, define the one-site threshold
+\begin{equation}\label{theta}
+ \theta_{p,q}(m)=\inf_{r>1}\frac{M_p(r)^{q/p}-t(r)^q}{M_q(r)-t(r)^q}.
 \end{equation}
-in either of the following cases.
-\begin{enumerate}
-\item $p'=p/(p-1)$ and $q$ are integers at least two, at least one of them even.
-\item $1<p\le2\le q$, $p<q$. Let $b$ be the third smallest eigenvalue of $\sigma$, counting multiplicity. When $m$ occurs at least three times use instead the next distinct eigenvalue above $m$. In either convention set $b=+\infty$ if the specified eigenvalue is absent. Assume
-\begin{equation}\label{sepcond}
- \frac{b}{m}\ge\frac14\left(\frac{q-1}{p-1}\right)^{pq/(q-p)}.
-\end{equation}
-\end{enumerate}
-In both cases the two thresholds equal the classical two-atom threshold. In particular \eqref{exactint} holds for every tracial state when $p\le2\le q$.
+For any finite identity factor, $\nn{T_\eta\otimes\id}=\binorm_{p,q}(m,\eta)$. If $p\le2\le q$, then $a_{p,q}(\sigma)=\theta_{p,q}(m)$.
+For $m=1/2$ and $q\le2p+2$ one has $\theta_{p,q}(m)=(p-1)/(q-1)$. In every other case the infimum is attained at exactly one $r>1$. Section~\ref{binary} gives a scalar equation with this single root.
 \end{theorem}
 
-\subsection{The erasure problem and earlier results}
+For exponents above two, the exact tensor statement is open in general. We give a uniform comparison valid also in that range. Set
+\[
+ M=m^{1-q/p},\qquad B=m^{q/p'},\qquad
+ U=\frac{1-B}{M-B}.
+\]
+The least-mass projection gives $F_\eta(\infty)=\eta M+(1-\eta)B$ and hence $a_{p,q}(\sigma)\le U$.
+
+\begin{theorem}\label{asy}
+For $1<p\le q<\infty$ and $q\ge2$,
+\[
+ a_{p,q}(\sigma)=(1+o(1))U
+ \qquad\text{as } m\to0,\quad q/p\to\infty,\quad\text{or}\quad q/p\to1.
+\]
+The estimate is uniform in the remaining parameters. In the same regimes, uniformly for $n\ge1$ and $0\le\eta\le1$,
+\[
+ \N{T_\eta^{\otimes n}}{p\to q}^{q/n}
+ =\max\{1,\eta M+(1-\eta)B\}+o(1).
+\]
+\end{theorem}
+
+The factor $1-B$ matters when $p$ approaches one. For example, fix $q\ge2$ and let $(1-1/p)\log(1/m)\to\lambda>0$ as $m\to0$. Then $a_{p,q}(\sigma)/m^{q/p-1}\to1-e^{-q\lambda}$. The relative estimate also covers a vanishing limit of this ratio.
+
+\subsection{Earlier results}
 
 Bao, Dong, Ou and Yao \cite[Eq.~(10), Section~1.3]{bao} studied \eqref{power} for a uniform qubit. Their Questions~1 and~3 ask about exponents above two and tensorization in higher dimension. Question~4 asks more generally about nonstationary weights. We treat the pair of input and output weights in \eqref{eras}. Dong, Gao, Ou, Yao and Zhou \cite[Section~1.4]{dong} singled out erasure as a further tensorization problem after their work on depolarization.
 
@@ -144,18 +149,13 @@ The scalar obstruction matters already in dimension two. Nair and Wang \cite[The
 \]
 Yu also proved the two-qubit reduction for general exponents, bounds on both sides of exponent two and local estimates at the classical boundary. In particular the transfer from $(2,2q/p)$ to $(p,q)$ for $p>2$ has a qubit precedent in \cite{yu}.
 
-For real exponents crossing two, the tracial case of \eqref{exactint} follows directly from Fang's block comparison \cite[Theorem~3.1 and Appendix~B]{fang}. We combine this comparison on the lowest eigenspace with a quadratic estimate between eigenspaces to obtain the separated case. For arbitrary spectra, Section~\ref{majsec} gives a different method. King, Nathanson and Ruskai \cite[Theorem~2]{knr} proved multiplicativity of entrywise positive maps from two to even integers. The integer moment method also appears in \cite{dong}. We use duality to replace the input exponent two by the conjugate of an even integer, for example $4/3\to3$, and then pass to adjoints.
+For real exponents crossing two, the tracial case of \eqref{factor} follows from Fang's block comparison \cite[Theorem~3.1 and Appendix~B]{fang}. The first version of this paper \cite{vone} extended the comparison under a gap condition on the lower spectrum. It obtained the three asymptotic regimes with $p$ bounded away from one, by separating the dual functionals of the two blocks. Here we use the weighted comparison in \cite[Theorem~3.1]{reset} on both sides of the map. The secant inequality below removes the spectral restriction. The proof of Theorem~\ref{asy} uses the location of the second contact to allow $p$ arbitrarily close to one.
 
-Our main concern is the uniform estimate \eqref{asy} for real exponents. A direct quadratic estimate on the centered part of the input loses a factor $1/(p-1)$, which persists as $m$ goes to zero. The proof recovers this loss by examining the dual witness for the retained output. The witness can be large only where the functional testing the marginal is small. Section~\ref{separation} makes this separation uniform even for an arbitrarily large auxiliary matrix algebra.
+For comparison, Appendix~\ref{majsec} retains a different theorem from \cite{vone} for general entrywise positive maps at certain integer exponents. It extends the moment method of King, Nathanson and Ruskai \cite[Theorem~2]{knr}. The appendix explains why that argument encounters a parity restriction, even on positive inputs.
 
-\section{The retained and erased blocks}\label{prelim}
+\section{The two outputs}\label{prelim}
 
-Write $p'=p/(p-1)$ and similarly for other conjugate exponents. Define
-\[
- \delta=\frac1p-\frac1q,\qquad L=m^{-\delta},\qquad
- D=\sigma^{-\delta/2}.
-\]
-On matrices over $A\otimes B$ set
+Write $\pi_i$ for the eigenvalues of $\sigma$. Put $\delta=1/p-1/q$ and $D=\sigma^{-\delta/2}$. With identity factors suppressed, set
 \[
  P_u Z=\marg[(\sigma^{1/u'}\otimes I)Z],
  \qquad \calI_u V=\sigma^{1/u}\otimes V .
@@ -168,7 +168,9 @@ The map $P_u$ is completely positive, since one may distribute the power of $\si
 \end{equation}
 The two blocks are linked by $P_q Y=\Omega(P_p Z)$. The $q$th power of the output norm increases weakly with $\eta$, since $P_q$ is contractive on $S_q$. This also proves monotonicity in each coordinate of a tensor product. At $\eta=0$ contractivity follows from $P_p$, and continuity gives closedness. At $p=q$ formula \eqref{T} with $\Omega=\id$ gives sitewise contractivity even with spectators, so $a_{p,p}=1$.
 
-\subsection{Two norm inequalities}
+\subsection{Reduction on one site}\label{one}
+
+We first prove the identity-factor assertion of Theorem~\ref{critical}. This reduction works also when both exponents lie on the same side of two. For general maps, stability under an identity factor outside the crossing range is a separate question \cite{watrous}.
 
 For a completely positive map $\Phi$ it suffices to compute the induced norm on positive semidefinite inputs. Indeed
 \[
@@ -177,268 +179,7 @@ For a completely positive map $\Phi$ it suffices to compute the induced norm on 
 After applying $\Phi$ to each block, its upper right entry factors as
 $\Phi(|X^*|)^{1/2} K\Phi(|X|)^{1/2}$ with $\N{K}{\infty}\le1$, by the Schur complement and a limit. H\"older's inequality proves the assertion.
 
-For any rectangular array of blocks $X_{ij}$ one has
-\begin{equation}\label{blocks}
- \sum_{i,j}\N{X_{ij}}{u}^2
- \begin{cases}
- \le \N{X}{u}^2,&1\le u\le2,\\
- \ge \N{X}{u}^2,&2\le u<\infty .
- \end{cases}
-\end{equation}
-First split a matrix into block rows $R_i$ and use
-$\N{X}{u}^2=\N{\sum_i R_i^*R_i}{u/2}$. Then split each row into blocks using $R_iR_i^*$. Both steps use the triangle inequality for $u\ge2$. For $u<2$ the reverse triangle inequality on positive matrices follows by applying concavity of $\tr H^{u/2}$ to the summands divided by their nonzero $S_{u/2}$ quasinorms, with weights proportional to those quasinorms. In particular, for $p\le2\le q$,
-\begin{equation}\label{stability}
- \nn{\id\otimes\Omega}=\nn{\Omega}.
-\end{equation}
-This is the stability property of Watrous \cite{watrous}. It follows by using \eqref{blocks} at the output, applying $\Omega$ blockwise and then using \eqref{blocks} at the input. Simple tensors give equality.
-
-We use the Ball--Carlen--Lieb inequality \cite{bcl,rx} in its centered form
-\begin{equation}\label{bcl}
- \N{H}{u}^2
- \begin{cases}
- \ge\N{P_u H}{u}^2+(u-1)\N{H-\calI_u P_u H}{u}^2,&1<u\le2,\\
- \le\N{P_u H}{u}^2+(u-1)\N{H-\calI_u P_u H}{u}^2,&2\le u<\infty
- \end{cases}
-\end{equation}
-for $H\ge0$. To see the centering explicitly, put $C=\calI_uP_u H$ and $K=H-C$. The function
-\[
- t\longmapsto\N{C+tK}{u}^2-(u-1)t^2\N{K}{u}^2
-\]
-is convex for $u\le2$ and concave for $u\ge2$ by the midpoint inequality. Its derivative at zero vanishes since $\tr C^{u-1}K=\tr(P_uH)^{u-1}P_uK=0$. The squared norm has derivative zero at the origin as well. The tangent inequality gives \eqref{bcl}.
-
-\subsection{An explicit threshold}
-
-Assume $1<p\le2\le q$, $p<q$, and fix a completely positive $\Omega$ with $\nn{\Omega}=1$. Take $Z\ge0$ with $\N{Z}{p}=1$. Throughout the proof write
-\begin{equation}\label{components}
- \begin{aligned}
- s&=\N{P_p Z}{p}, &Z_0&=Z-\calI_pP_p Z,\\
- H&=\calI_q\Omega(P_pZ), &B_0&=Y-H=D(\id\otimes\Omega)(Z_0)D.
- \end{aligned}
-\end{equation}
-In particular $P_qB_0=0$, $0\le s\le1$ and $\N{H}{q}=\N{\Omega(P_p Z)}{q}\le s$. By \eqref{stability} and \eqref{bcl},
-\begin{align}
- \N{Y}{q}&\le L,\qquad
- \N{B_0}{q}\le L\N{Z_0}{p}\le L\sqrt{\frac{1-s^2}{p-1}},\label{rough}\\
- \N{Y}{q}^2&\le s^2+(q-1)\N{B_0}{q}^2 .\label{rough2}
-\end{align}
-
-\begin{proposition}\label{explicit}
-For $1<p\le2\le q<\infty$ and $p<q$, set
-\[
- C=\frac{q-1}{p-1},\qquad
- t_*=\frac{(C-1)L^2}{CL^2-1},\qquad
- \eta_*=\frac{1-t_*^{q/2}}{L^q-t_*^{q/2}} .
-\]
-Then $a^\aux_{p,q}(\sigma)\ge\eta_*$.
-\end{proposition}
-\begin{proof}
-For $t=s^2$ the $q$th power in \eqref{T} is bounded by
-\[
- \eta \min\{L^q,[t+CL^2(1-t)]^{q/2}\}+(1-\eta)t^{q/2}.
-\]
-The minimum changes branch at $t_*\in(0,1)$. The expression increases up to $t_*$ and is convex on $[t_*,1]$. Its endpoint values there are at most one exactly when $\eta\le\eta_*$.
-\end{proof}
-
-For later use observe that
-\begin{equation}\label{tstar}
- \frac q2(1-t_*)=
- \frac{q}{2}\frac{1-m^{2\delta}}{(q-p)/(p-1)+1-m^{2\delta}}
- \ \ge\ \frac{3q(p-1)}{8pq+6(p-1)}
- \ \ge\ \frac{3(p-1)}{11p}.
-\end{equation}
-Here $m\le1/2$ and $1-2^{-2\delta}\ge3\delta/4$ by concavity for $0\le\delta\le1$. When $p=2$, put $u=1-2/q$ to obtain
-\[
- \frac q2(1-t_*)=\frac{1}{1+u\coth(u\log(1/m)/2)}\ge\frac14 ,
-\]
-since $x\coth x$ is increasing for $x>0$ and $\coth(\log(2)/2)=3$.
-Now $L^q\eta_*\ge 1-t_*^{q/2}\ge 1-\exp[-q(1-t_*)/2]$. This proves the lower bounds of \eqref{twoside} in the crossing range.
-
-\subsection{The transfer to higher input exponents}\label{transfer}
-
-Let $2<p\le q<\infty$ and put $k=2q/p$. For states $\sigma_i$ with retention probabilities $\eta_i$, write $\Phi=\bigotimes_i\calE_{\sigma_i}$, $\rho=\bigotimes_i\sigma_i$ and $\omega=\bigotimes_i\omega_{\eta_i}$. Weighted interpolation gives
-\begin{equation}\label{interp}
- \nn{\calJ_{\omega,q}\Phi\calJ_{\rho,p}^{-1}}
- \ \le\ \N{\calJ_{\omega,k}\Phi\calJ_{\rho,2}^{-1}}{2\to k}^{2/p}.
-\end{equation}
-Indeed, on $0\le\Re z\le1$ apply Schatten interpolation to the analytic family
-\[
- X\longmapsto\omega^{z/(2k)}
- \Phi\!\left(\rho^{-z/4}X\rho^{-z/4}\right)\omega^{z/(2k)} .
-\]
-At the left boundary unital complete positivity gives operator norm one. At the right boundary imaginary powers are unitary on both sides, so the $2\to k$ norm is the right-hand norm in \eqref{interp}. Evaluation at $z=2/p$ proves the estimate. For completeness the usual three-lines proof takes unit test matrices $X=U|X|$ in $S_p$ and $V=W|V|$ in $S_{q'}$, inserts $U|X|^{pz/2}$ for the input and pairs the result by trace with $|V|^{q'(1-z/k)}W^*$. Powers vanish on the kernels. The boundary test norms are one by construction.
-
-In particular $a_{p,q}\ge a^\aux_{2,k}$, with the convention $a^\aux_{2,2}=1$. Since $k/2-1=q/p-1$, this proves the remaining lower bound in \eqref{twoside} and reduces \eqref{asy} entirely to the crossing range.
-
-\section{Separating the dual witnesses}\label{separation}
-
-Here is the main improvement over \eqref{rough}. The estimate is uniform in the auxiliary map and both its dimensions. In particular it can be iterated through arbitrarily many tensor factors.
-
-\begin{proposition}\label{center}
-In the notation of \eqref{components}, fix $p_0>1$ and take $p_0\le p\le2\le q<\infty$. Then
-\begin{equation}\label{fine}
- \N{B_0}{q}\le (1+o(1))L\sqrt{1-s^2}
- \qquad (m\to0).
-\end{equation}
-\end{proposition}
-
-To explain why the factor $(p-1)^{-1/2}$ disappears, first ignore the auxiliary map. In the eigenbasis of $\sigma$, testing the marginal uses the diagonal matrix $\sigma^{1/p'}$. Testing $Y/L$ uses a matrix multiplied in row $i$ and column $j$ by $(m/\pi_i)^{\delta/2}$ and $(m/\pi_j)^{\delta/2}$, where $\pi_i$ are the eigenvalues of $\sigma$. On small eigenvalues the first matrix is small. On large eigenvalues the second is small. Their overlap must be measured in a trace norm which also sees how the witnesses distribute their mass over the auxiliary system.
-
-We first give two elementary estimates for Hermitian matrices. For $h>2$ and $F(t)=\tr |M+tN|^h$, one has
-\begin{equation}\label{hessian}
- 0\le F''(t)\le 2h(h-1)\tr |M+tN|^{h-2}N^2 .
-\end{equation}
-Indeed, in an eigenbasis of $M+tN$ with eigenvalues $\lambda_i$, the second derivative is
-\[
- \sum_{i,j}\frac{f'(\lambda_i)-f'(\lambda_j)}{\lambda_i-\lambda_j}
- |N_{ij}|^2,\qquad f(x)=|x|^h ,
-\]
-with the continuous value on the diagonal. This follows by differentiating monomials under the trace and approximating $f''$ uniformly by polynomials on compact intervals, integrating twice. The divided difference lies between zero and $h(h-1)(|\lambda_i|^{h-2}+|\lambda_j|^{h-2})$.
-
-\begin{lemma}\label{gram}
-Suppose $r$ varies over a compact subset of $(2,\infty)$, $U\ge0$, $V=V^*$, $\N{U}{r}=1$ and $\N{V}{r}\le1+o(1)$. Assume that
-\[
- \tr U^{r-1}V=0,\qquad
- \N{U^{(r-2)/2}V}{2}=o(1),\qquad \N{UV}{r/2}=o(1).
-\]
-Then uniformly for $a,b\ge0$ one has
-\begin{equation}\label{gramest}
- \N{aU+bV}{r}^2\le a^2+(1+o(1))b^2 .
-\end{equation}
-\end{lemma}
-\begin{proof}
-By homogeneity take $a=1$, the case $a=0$ being immediate. First suppose $b$ is bounded away from zero, possibly tending to infinity. The block row $[U\ \ bV]$ and its adjoint yield
-\begin{align*}
- \N{U+bV}{r}^2
- &\le \N{U^2+b^2V^2}{r/2}+2b\N{UV}{r/2}\\
- &=\N{\begin{pmatrix}U^2&bUV\\ bVU&b^2V^2\end{pmatrix}}{r/2}
-    +2b\N{UV}{r/2}\\
- &\le(1+b^r\N{V}{r}^r)^{2/r}+4b\N{UV}{r/2}\\
- &\le1+b^2\N{V}{r}^2+o(b^2).
-\end{align*}
-This proves \eqref{gramest} in that range. For small $b$ a linear error, even with a vanishing coefficient, would spoil the estimate.
-
-Suppose then that $b\to0$. Uniformly for $0\le t\le b$,
-\begin{equation}\label{continuity}
- \N{|U+tV|^{r-2}-U^{r-2}}{r/(r-2)}=o(1).
-\end{equation}
-To verify this, let $A=(U+tV)^2$, $C=U^2$. H\"older gives $\N{A-C}{r/2}=O(b)$. Choose a fixed integer $\ell$ so that $\theta=(r-2)/(2\ell)\le1$ throughout the given compact set. Ando's inequality \cite{ando,ricard} gives
-\[
- \N{A^\theta-C^\theta}{r/(2\theta)}
- \le\N{A-C}{r/2}^{\theta}.
-\]
-The exponent $\theta$ is bounded below by a positive constant. Telescoping the difference of the $\ell$th powers and applying H\"older proves \eqref{continuity}. It follows that
-\[
- \tr |U+tV|^{r-2}V^2
- =\N{U^{(r-2)/2}V}{2}^2+o(1)=o(1).
-\]
-Use \eqref{hessian} for $F(t)=\tr|U+tV|^r$ and $F'(0)=0$ to get $F(b)=1+o(b^2)$. This proves the assertion along every sequence with $b\to0$. Every sequence admits a subsequence of one of the two types considered, which gives uniformity.
-\end{proof}
-
-\begin{proof}[Proof of Proposition~\ref{center}]
-If $p\to2$, the claim follows from \eqref{rough}. It suffices by subsequences to treat $p_0\le p\le2-\eps$ for fixed $\eps>0$. Thus $r=p'$ stays in a compact subset of $(2,\infty)$ and $\delta$ is bounded below. Choose $U_B\ge0$ with $\N{U_B}{r}=1$ and $\tr U_B P_p Z=s$. Choose $W=W^*$ with $\N{W}{q'}=1$ and $\tr W B_0=\N{B_0}{q}$. Define
-\begin{equation}\label{UV}
- U=\sigma^{1/r}\otimes U_B,\qquad
- V_0=L^{-1}D(\id\otimes\Omega^*)(W)D,\qquad
- V=V_0-\calI_r P_r V_0 .
-\end{equation}
-The adjoint uses ordinary trace duality. We have
-\[
- \tr ZU=s,\qquad \tr ZV=L^{-1}\N{B_0}{q},
- \qquad \tr U^{r-1}V=0.
-\]
-Indeed $(\calI_p P_p)^*=\calI_r P_r$ and $P_rV=0$. By \eqref{stability}, $\N{V_0}{r}\le1$. Moreover
-\[
- P_rV_0=L^{-1}\Omega^* P_{q'}W,\qquad
- \N{\calI_rP_r V_0}{r}\le L^{-1}=m^\delta .
-\]
-In this identity the powers of $\sigma$ combine by $1/p-\delta=1/q$.
-
-Put $\beta=(r-2)/2$. For $0<c\le\beta$ we claim
-\begin{equation}\label{overlap}
- \N{U^c V_0}{r/(1+c)}\le m^{\min(c/r,\delta/2)}.
-\end{equation}
-The norm exponent on the left is at least two. In the eigenbasis of $\sigma$, its $(i,j)$ block is
-\[
- \pi_i^{c/r}(m/\pi_i)^{\delta/2}(m/\pi_j)^{\delta/2}
- \ U_B^c\Omega^*(W_{ij}).
-\]
-The scalar factor is at most $m^{\min(c/r,\delta/2)}$, by maximizing over $m\le\pi_i,\pi_j\le1$. H\"older and $\N{\Omega^*}{q'\to r}=1$ bound the norm of the matrix factor by $\N{W_{ij}}{q'}$. Applying \eqref{blocks} twice proves \eqref{overlap} since $q'\le2$. Replacing $V_0$ by $V$ costs at most $m^\delta$ by H\"older.
-
-Taking $c=\beta$ gives $\N{U^\beta V}{2}=o(1)$. If $r\ge4$ take $c=1$ to obtain $\N{UV}{r/2}=o(1)$. For $2<r<4$, interpolate $U^z V$ between $\Re z=\beta$ in $S_2$ and $\Re z=r-1$ in $S_1$. At the latter boundary H\"older gives the bound $1+o(1)$. At $z=1$ the weight of the $S_2$ estimate is $2(r-2)/r$, bounded away from zero. This gives the same conclusion. All powers may be taken on the support of $U$.
-
-Lemma~\ref{gram} and trace duality now give, for all $a,b\ge0$,
-\[
- a s+b L^{-1}\N{B_0}{q}
- =\tr Z(aU+bV)\le\sqrt{a^2+(1+o(1))b^2}.
-\]
-Taking the dual Euclidean norm proves \eqref{fine}.
-\end{proof}
-
-\section{The asymptotic threshold}\label{proofasy}
-
-\begin{proof}[Proof of Theorem~\ref{main}]
-The upper bound follows by inserting the spectral projection of a unit eigenvector of mass $m$ into \eqref{power} with $n=1$. In view of Section~\ref{transfer}, it remains to prove the asymptotic lower bound for \eqref{anc} with $p_0\le p\le2\le q$ and $p<q$. We retain the normalization and notation of \eqref{components}.
-
-First suppose $q/p\to1$. Then $p,q\to2$. In the formula
-\[
- L^q\eta_*=\frac{1-t_*^{q/2}}{1-t_*^{q/2}/L^q}
-\]
-the numerator stays bounded away from zero by \eqref{tstar}. If $m$ is bounded away from zero, $L^q\to1$. If $m\to0$, then
-\[
- \frac{1-m^{2\delta}}{\delta}\to\infty
-\]
-since $1-e^{-x}\ge x/(1+x)$ for $x\ge0$ and $\delta\to0$. Equation~\eqref{tstar} gives $t_*\to0$ in this case. Either alternative suffices by subsequences.
-
-For the other limits, $s=1$ gives $B_0=0$ by \eqref{rough} and the required inequality is immediate. For $s<1$ it suffices to show that
-\begin{equation}\label{target}
- R=\frac{\N{Y}{q}^q-s^q}{L^q(1-s^q)}\ \le\ 1+o(1)
-\end{equation}
-uniformly. Indeed the erased block has norm at most $s$ before weighting. A useful estimate for $q>2$ is
-\begin{equation}\label{upperR}
- R\le\frac{q(q-1)}{p-1}
- \left(\frac{s}{L}+\sqrt{\frac{1-s^2}{p-1}}\right)^{q-2}.
-\end{equation}
-To verify it, apply \eqref{hessian} to $F(t)=\tr |H+tB_0|^q$. We have $F(0)\le s^q$ and $F'(0)=0$ since $P_qB_0=0$. By H\"older,
-\[
- F''(t)\le 2q(q-1)(s+\N{B_0}{q})^{q-2}\N{B_0}{q}^2
- \qquad(0\le t\le1).
-\]
-Integrate and use \eqref{rough} and $1-s^2\le1-s^q$.
-
-If $q/p\to\infty$, then $q\to\infty$. Since $1/L\le2^{-1/2+1/q}$, choose fixed $s_0<1$ close enough to one that the parenthesis in \eqref{upperR} is at most some $\gamma<1$ for $s\ge s_0$ and all sufficiently large $q$. In that range $R\to0$ uniformly. For $s\le s_0$, $\N{Y}{q}\le L$ gives $R\le(1-s_0^q)^{-1}$.
-
-Finally let $m\to0$. The preceding argument covers unbounded $q$ along subsequences tending to infinity. Pass to a subsequence with $q\to q_*\in[2,\infty)$ and $s\to s_*\in[0,1]$. If $q_*=2$, use the mean value inequality on $x^{q/2}$ up to $x=L^2$, then \eqref{rough2} and Proposition~\ref{center}, to get
-\[
- R\le\frac q2 L^{-2}\frac{(\N{Y}{q}^2-s^2)_+}{1-s^q}
- \le\frac q2(q-1)(1+o(1)).
-\]
-If $q_*>2$, then $L\to\infty$. For $s_*=1$ the right side of \eqref{upperR} tends to zero. For $s_*<1$, use $\N{Y}{q}\le s+\N{B_0}{q}$ and Proposition~\ref{center} to conclude that
-\[
- \limsup R\le \frac{(1-s_*^2)^{q_*/2}}{1-s_*^{q_*}}\le1 .
-\]
-This proves \eqref{target} in all remaining cases and completes the proof.
-\end{proof}
-
-The same estimates determine the norm at every retention probability to leading order. The formulation below keeps the relative error outside the $q$th power, where uniformity for large $q$ matters.
-
-\begin{corollary}\label{profile}
-Let $N_n=\N{T_\eta^{\otimes n}}{p\to q}$. In the regimes of \eqref{asy},
-\[
- (N_n)^{q/n}=(1+o(1))\max\{1,\eta m^{1-q/p}\}
-\]
-uniformly for $n\ge1$ and $0\le\eta\le1$. If $p\le2\le q$, one can replace $N_n$ by $\nn{T_\eta^{\otimes n}\otimes\Omega}$ for any completely positive $\Omega$ with $\nn{\Omega}=1$.
-\end{corollary}
-\begin{proof}
-A constant and the least-mass projection give the lower bound by simple tensors. In the crossing range let $a=a^\aux_{p,q}$. For one site with any auxiliary map of norm one the $q$th power of the norm is convex in $\eta$ by \eqref{T}. It equals one up to $a$ and is bounded by $L^q$ at one. On $[a,1]$ it is bounded by $\eta/a$, since this line majorizes both endpoints by \eqref{twoside}. Iterate the resulting bound $\max\{1,\eta/a\}$. The multiplicative loss after taking the $q/n$ power is at most $1/(aL^q)=1+o(1)$. For $p>2$ use \eqref{interp}, observing that the exponent becomes $k/n$ and $m^{1-k/2}=m^{1-q/p}$.
-\end{proof}
-
-\section{The sharp one-site norm}\label{one}
-
-We prove the first part of Theorem~\ref{integer} without restricting the positions of $p,q$ relative to two. The extra identity factor is useful here. For general maps stability outside the crossing range is a separate issue \cite{watrous}.
-
-\subsection{Reduction to a diagonal matrix}
-
-Let $Z\ge0$ on $A\otimes B$, with eigenvalues $\lambda_\alpha$ and orthonormal eigenvectors $u_\alpha$. Use on $A$ an eigenbasis $e_i$ of $\sigma$, and on $B$ an eigenbasis $f_j$ of $P_p Z$. Set
+Let $B$ here denote the auxiliary space. Take $Z\ge0$ on $A\otimes B$ with eigenvalues $\lambda_\alpha$ and orthonormal eigenvectors $u_\alpha$. Use on $A$ an eigenbasis $e_i$ of $\sigma$, and on $B$ an eigenbasis $f_j$ of $P_p Z$. Set
 \[
  c_{ij,\alpha}=|\langle e_i\otimes f_j,u_\alpha\rangle|^2 .
 \]
@@ -464,25 +205,398 @@ Indeed $m z^p+(1-m)((s-mz)/(1-m))^p$ increases strictly on $[s,s/m]$, with endpo
 
 On $[0,a]$ there is a majorant of $t^q$ of the form $A t^p+B t+C$ with equality at $a,b_0$. To see this set
 \[
- R_u(t)=t^u-b_0^u-u b_0^{u-1}(t-b_0).
+ H_u(t)=t^u-b_0^u-u b_0^{u-1}(t-b_0).
 \]
-The quotient $R_q/R_p$ is increasing. For $b_0>0$, this follows twice by taking weighted averages of the increasing ratio $q(q-1)t^{q-p}/[p(p-1)]$ of the second derivatives, integrating from $b_0$ to $t$ on either side. The one-sided limits at $b_0$ agree. At $b_0=0$ the quotient is $t^{q-p}$. Thus $R_q(t)\le [R_q(a)/R_p(a)]R_p(t)$, as required. Taking expectations gives
+The quotient $H_q/H_p$ is increasing. For $b_0>0$, this follows twice by taking weighted averages of the increasing ratio $q(q-1)t^{q-p}/[p(p-1)]$ of the second derivatives, integrating from $b_0$ to $t$ on either side. The one-sided limits at $b_0$ agree. At $b_0=0$ the quotient is $t^{q-p}$. Thus $H_q(t)\le [H_q(a)/H_p(a)]H_p(t)$, as required. Taking expectations gives
 \[
  \mathbb E x^q\le ma^q+(1-m)b_0^q.
 \]
-The erased term depends only on $s$. Assign $a$ to a least atom and $b_0$ to all others to attain equality. This proves the one-site formula, including the identity factor.
+Putting $a$ on a least atom and $b_0$ on every other atom attains the bound, with the same erased value $s$. Dividing the two values by the smaller one gives \eqref{nformula}, with a zero smaller value interpreted as $r=\infty$. Solving $F_\eta(r)\le1$ for $\eta$ gives \eqref{theta}. The limit of the ratio in \eqref{theta} at $r=1$ is $(p-1)/(q-1)$ by two differentiations. We will see in Section~\ref{binary} exactly when that local calculation gives the threshold.
 
-In particular, for $p<q$ the one-site threshold has the one-dimensional expression
-\begin{equation}\label{twoatom}
- \inf_{0\le t<1}
- \frac{[m+(1-m)t^p]^{q/p}-[m+(1-m)t]^q}
- {m+(1-m)t^q-[m+(1-m)t]^q} .
+\section{Locating the two-point maximizer}\label{binary}
+
+The optimizing ratio can leave the constant solution in two ways. It may tend continuously to one as the retention decreases. It may also fall from a ratio strictly larger than one to the constant solution. We give the exact dividing line and a way to compute the threshold that does not require a search for local maxima.
+
+\subsection{The stationary branch}
+
+Let $a=p-1$, $b=q-p$, $c=a+b$. For the rest of this section $1<p<q$, so $a,b>0$. Define
+\begin{equation}\label{kappa}
+ K(r)=t(r)^c\frac{1-r^{-a}}{r^b-1},
+ \qquad e(r)=\frac{K(r)}{1+K(r)},\qquad
+ W(r)=F_{e(r)}(r),\qquad r>1 .
 \end{equation}
-Here $t=b_0/a$. The limit at $t=1$ is $(p-1)/(q-1)$.
+Use $K(1)=a/b$ and $W(1)=1$.
 
-\section{Exact multiplicativity}\label{exact}
+\begin{proposition}\label{shape}
+If $m=1/2$ and $q\le2p+2$, then $K$ increases strictly on $(1,\infty)$. Otherwise $K$ first decreases and then increases, with exactly one turning point. In the latter case the equation
+\begin{equation}\label{root}
+ W(r_*)=1,\qquad r_*>1
+\end{equation}
+has exactly one solution. It lies on the increasing branch, and $\theta_{p,q}(m)=e(r_*)$.
+\end{proposition}
 
-\subsection{A scalar majorant for a matrix of blocks}\label{majsec}
+We first deduce the threshold statements from the asserted shape. Differentiating \eqref{nformula} gives
+\[
+ \frac{M_p(r)^{1+q/p}}{qm(1-m)}F_\eta'(r)
+ =\eta(r^{q-1}-r^{p-1})-(1-\eta)t(r)^{q-1}(r^{p-1}-1).
+\]
+Thus $F_\eta'(r)$ has the sign of $\eta-e(r)$ for $r>1$. In particular $F_{\eta}'(r)$ vanishes at $\eta=e(r)$. Along the stationary branch,
+\[
+ W'(r)= e'(r)\frac{M_q(r)-t(r)^q}{M_p(r)^{q/p}},
+\]
+and the second factor is positive. Since $K(r)\to\infty$, the limit of $W$ is $m^{1-q/p}>1$. If $K$ is increasing, the threshold is $e(1)=(p-1)/(q-1)$. Otherwise $W$ starts at one, decreases and returns to one just once. At $\eta=e(r_*)$ the only possible maxima are $1$ and $r_*$, and both give one. Strict increase in $\eta$ at each $r>1$ proves the threshold claim and uniqueness in \eqref{theta}. More generally, for $0<\eta<1$ it suffices to compare $1$ with $F_\eta$ at the largest solution of $e(r)=\eta$, if one exists. This proves the remaining assertions of Theorem~\ref{critical} about the scalar problem.
+
+\subsection{A comparison of exponential sums}
+
+Write $r=e^x$ with $x>0$. Introduce
+\[
+ N=b e^{cx}-c e^{bx}+a,\qquad D=a e^{cx}-c e^{ax}+b.
+\]
+Both are positive by strict convexity of the exponential. The logarithmic derivative of $K(e^x)$ is
+\[
+ c\,\frac{e^x}{L+e^x}-
+ \frac{N}{(e^{ax}-1)(e^{bx}-1)} .
+\]
+Since $N+D=c(e^{ax}-1)(e^{bx}-1)$, its sign is that of
+\begin{equation}\label{signK}
+ x-\log(N/D)-\log L .
+\end{equation}
+The key point is the curvature of this log ratio.
+
+\begin{lemma}\label{logND}
+When $b>a$, $\log(N/D)$ is strictly concave on $(0,\infty)$. It has value zero and right derivative $(b-a)/3$ at zero and limit $\log(b/a)$ at infinity.
+\end{lemma}
+\begin{proof}
+Set $h=(b-a)/3$. Direct differentiation gives
+\[
+ N''N-(N')^2=-abc\,e^{bx}D,\qquad
+ D''D-(D')^2=-abc\,e^{ax}N .
+\]
+Consequently the required strict curvature amounts to $N<e^{hx}D$. To see the inequality, the expansions begin with
+\[
+ N=\frac{abc}{2}x^2\left(1+\frac{c+b}{3}x+O(x^2)\right),
+ \qquad
+ D=\frac{abc}{2}x^2\left(1+\frac{c+a}{3}x+O(x^2)\right).
+\]
+Moreover $N(-x)=e^{-cx}D(x)$ and $D(-x)=e^{-cx}N(x)$. The analytic extension of $\log(N/D)$ at zero is odd. Hence $\log(N/D)=hx+O(x^3)$ and $e^{hx}D-N$ vanishes to order at least five there.
+
+A nonzero linear combination of at most $k$ distinct real exponentials has at most $k-1$ real zeros counted with multiplicity. Divide by one exponential, differentiate, and apply Rolle's theorem inductively. Here there are at most six exponentials. The largest frequency $c+h$ has positive coefficient $a$. All five possible zeros are accounted for at zero, so the sum is positive for $x>0$. The limit follows from the leading terms.
+\end{proof}
+
+\begin{proof}[Proof of the shape assertion in Proposition~\ref{shape}]
+For $b>a$, \eqref{signK} is strictly convex, starts at $-\log L\le0$ and tends to infinity. Its initial derivative is $(2p+2-q)/3$. This gives exactly the two alternatives stated. If $b<a$, interchange $a$ and $b$ in Lemma~\ref{logND}. A strictly concave function with a finite limit at infinity must increase, so $\log(N/D)$ now decreases. For $a=b$ it is identically zero. In either case \eqref{signK} is strictly increasing.
+\end{proof}
+
+\subsection{An example with a finite jump}
+
+Take $p=3/2$, $q=5/2$ and $m=1/20$. In \eqref{kappa} put $r=z^2$, $t=(19+z^2)/20$, $P=(19+z^3)/20$, $w=z(z+1)$. Then
+\[
+ K=\frac{t^{3/2}}{w},\qquad
+ W=\frac{t^{3/2}(1+w)}{(t^{3/2}+w)P^{2/3}}.
+\]
+At $z=11.272640447731282$ and $z=11.272640447731284$ the signs of $W-1$ are negative and positive, respectively. Indeed, with $T=t^3$, cubing reduces the comparison to the sign of
+\[
+ \left[T(w+1)^3-(T+3w^2)P^2\right]\sqrt T-w(3T+w^2)P^2 .
+\]
+Checking the signs by squaring positive quantities and bounding $K$ on this interval gives
+\begin{align*}
+ 127.0724226638273&<r_*<127.0724226638274,\\
+ 0.1248594698875522&<\theta_{p,q}(m)<0.1248594698875523 .
+\end{align*}
+The short rational check is in \texttt{checks/contact.py}. In comparison the least-mass projection gives $U>0.12594$.
+
+\section{Two estimates on the same block array}\label{blocks}
+
+Hereafter $1<p\le2\le q$. The relevant block data consist of a nonnegative array $B$, its component along $V=\di(\sqrt{\pi_i})$ and the length of its remaining component. We write
+\[
+ \tau=\langle V,B\rangle,\qquad v=\HS{B-\tau V},
+ \qquad n=\HS B=(\tau^2+v^2)^{1/2}
+\]
+with the real Frobenius inner product. If $\tau>\sqrt m\,n$ define
+\[
+ x=\tau+\sqrt L\,v,\qquad y=\tau-v/\sqrt L,\qquad r=x/y.
+\]
+Then $x,y$ have mean $\tau$ and variance $v^2$ for the probabilities $m,1-m$. At $\tau=\sqrt m\,n$ the smaller value becomes zero.
+
+For $u>1$ introduce
+\begin{equation}\label{gamma}
+ \gamma_u=
+ \begin{cases}
+  (L^2-R_u)/(L(R_u-1)),&L>1,\\
+  u-1,&L=1 .
+ \end{cases}
+\end{equation}
+In particular $\gamma_2=1$ and $\gamma_u\gamma_{u'}=1$, since $R_uR_{u'}=L^2$. With $m$ fixed define
+\begin{equation}\label{profile}
+ H_u(\tau,v)^2=
+ \begin{cases}
+ m^{2/u-1}n^2,&\tau\le\sqrt m\,n,\\
+ (mx^u+(1-m)y^u)^{2/u},&\tau>\sqrt m\,n,\ r\ge R_u,\\
+ \tau^2+\gamma_u v^2,&\tau>\sqrt m\,n,\ r<R_u.
+ \end{cases}
+\end{equation}
+The definitions agree at the junctions. At $r=R_u$ one has $M_u(r)^{2/u}=r=t(r)^2+\gamma_u m(1-m)(r-1)^2$.
+
+\subsection{The weighted block inequality}
+
+We recall the form of the estimate from \cite[Theorem~3.1]{reset} that we need. If $u\ge2$, $Z$ is any rectangular block matrix and
+\begin{equation}\label{admiss}
+ B_{ij}\ge(\pi_i\pi_j)^{(1/2-1/u)/2}\N{Z_{ij}}u ,
+\end{equation}
+then
+\begin{equation}\label{upperprofile}
+ \N Zu\le H_u(\tau,v).
+\end{equation}
+The exponent $u=2$ is the Frobenius identity with entrywise bounds. For $u>2$ the comparison is with the concave majorant in the squared coordinates. This detail is essential. Replacing $H_u$ on its last piece by the exact two-point moment would require a stronger block estimate. We use only \eqref{upperprofile}.
+
+\begin{lemma}\label{dual}
+Let $1<p\le2$ and take the array
+\begin{equation}\label{array}
+ B_{ij}=(\pi_i\pi_j)^{(1/2-1/p)/2}\N{X_{ij}}p .
+\end{equation}
+Then $\N Xp\ge H_p(\tau,v)$.
+\end{lemma}
+\begin{proof}
+For a nonnegative array $C$ write $\tau_C=\langle V,C\rangle$ and $v_C=\HS{C-\tau_C V}$. In each block choose a norming functional of Schatten $p'$-norm one for $X_{ij}$, using any unit functional when the block vanishes. Multiply this functional by $(\pi_i\pi_j)^{(1/2-1/p)/2}C_{ij}$. The assembled matrix pairs with $X$ to give $\langle B,C\rangle$. Since $1/2-1/p=-(1/2-1/p')$, \eqref{upperprofile} at $p'$ gives
+\begin{equation}\label{dualtest}
+ \langle B,C\rangle\le \N Xp\,H_{p'}(\tau_C,v_C).
+\end{equation}
+For $\tau\le\sqrt m\,n$, take $C=B$ and use the first line of \eqref{profile}. This includes $B=0$. If $v=0$, the same test works.
+
+Suppose now $\tau>\sqrt m\,n$ and $v>0$. We will use only arrays of the form
+\[
+ C=\alpha V+\frac{\beta}{v}(B-\tau V),
+ \qquad 0\le\frac{\beta}{\alpha}\le\frac{v}{\tau},\quad\alpha>0.
+\]
+They have nonnegative entries, $\tau_C=\alpha$, $v_C=\beta$ and $\langle B,C\rangle=\tau\alpha+v\beta$. For a two-point pair in ratio $r$, the standard deviation divided by the mean equals
+\[
+ d(r)=\frac{\sqrt L(r-1)}{L+r}.
+\]
+It increases with $r$, and $d(R_{p'})=\gamma_p d(R_p)$.
+
+If $r\le R_p$, set $\alpha=\tau$ and $\beta=\gamma_p v$. Since $0<\gamma_p\le1$, the array is admissible for this construction. Its ratio of standard deviation to mean is at most $d(R_{p'})$, so
+\[
+ H_{p'}(\alpha,\beta)^2=\tau^2+\gamma_{p'}\gamma_p^2v^2
+ =\tau^2+\gamma_p v^2=\langle B,C\rangle .
+\]
+If $r\ge R_p$, let $\alpha,\beta$ be the mean and standard deviation of $x^{p-1},y^{p-1}$. The new ratio of values is $r^{p-1}\in[R_{p'},r]$. Thus $\beta/\alpha\le v/\tau$, and
+\[
+ H_{p'}(\alpha,\beta)^{p'}=mx^p+(1-m)y^p=\tau\alpha+v\beta .
+\]
+Substitution in \eqref{dualtest} proves the lemma in both cases.
+\end{proof}
+
+\subsection{The remaining scalar comparison}
+
+Normalize $\nn{\Omega}=1$, the zero map being immediate. For $Y$ in \eqref{T}, the array \eqref{array} satisfies \eqref{admiss} with $u=q$ and $Z=Y$. Indeed
+\[
+ (\pi_i\pi_j)^{(1/2-1/q)/2}\N{Y_{ij}}q
+ \le(\pi_i\pi_j)^{(1/2-1/q-\delta)/2}\N{X_{ij}}p=B_{ij}.
+\]
+Also $\N{\Omega(P_pX)}q\le\sum_i\pi_i^{1/p'}\N{X_{ii}}p=\tau$. It follows that for every nonzero $X$,
+\begin{equation}\label{compare}
+ \frac{\N{(T_\eta\otimes\Omega)X}q^q}{\N Xp^q}
+ \le \frac{\eta H_q(\tau,v)^q+(1-\eta)\tau^q}{H_p(\tau,v)^q}.
+\end{equation}
+On the arcs where both functions use two-point moments the last quotient is $F_\eta(r)$. We next control the interval in which only one of the functions uses a two-point moment.
+
+\section{The interval between the contacts}\label{secants}
+
+The cost of passing from a constant input to a two-point input is initially quadratic in the difference of the values. The output may have left its quadratic region while the input is still in it. On that interval it is useful to compare the two increases over the constant input, before taking their ratio as in \eqref{compare}.
+
+\begin{lemma}\label{secant}
+Let $0<m<1/2$, $0<c\le1$ and $q>2$. Put $t=t(r)=1-m+mr$ and
+\[
+ S=t^2+c\,m(1-m)(r-1)^2,\qquad
+ R(c)=\frac{(1-m)^2+cm(1-m)}{m^2+cm(1-m)} .
+\]
+On $1<r\le R(c)$ the quotient
+\begin{equation}\label{secantq}
+ \frac{M_q(r)-t^q}{S^{q/2}-t^q}
+\end{equation}
+is strictly increasing. At $q=2$ the quotient is $1/c$.
+\end{lemma}
+
+The constraint $r\le R(c)$ is equivalent to $S\le r$ for $r>1$, by factoring $S-r$. In particular $R(\gamma_p)=R_p$.
+
+\begin{proof}
+Write $G=M_q(r)-t^q$ and $J=S^{q/2}-t^q$. There are two simple cancellations,
+\[
+ tG'-qmG=qm(1-m)(r^{q-1}-1),\qquad
+ tJ'-qmJ=qm(1-m)c(r-1)S^{q/2-1}.
+\]
+They give
+\begin{equation}\label{balance}
+ t(G'J-GJ')=qm(1-m)(S-t^2)S^{q/2-1}f(q),
+\end{equation}
+where for fixed $r,t,S$ and variable $z$ we have set
+\begin{equation}\label{exp}
+ f(z)=\frac{S}{S-t^2}(r^{z-1}-1)
+ \left(1-\left(\frac t{\sqrt S}\right)^z\right)
+ -\frac{r^z-t^z}{r-t}+\frac{t^z-1}{t-1}.
+\end{equation}
+Indeed $G=m(1-m)(r-1)[(r^q-t^q)/(r-t)-(t^q-1)/(t-1)]$.
+
+We claim $f(z)>0$ for every real $z>2$. The five bases in \eqref{exp} are $r,rt/\sqrt S,t,1,t/\sqrt S$. Since $1<t$, $t^2<S\le r$, the largest is $r$. Its coefficient is
+\[
+ \frac{S}{r(S-t^2)}-\frac1{r-t}=\frac{t(rt-S)}{r(S-t^2)(r-t)}>0 .
+\]
+There are three zeros $f(0)=f(1)=f(2)=0$. It suffices to prove that $f'(2)\ge0$. If the derivative vanishes, multiplicity at two already accounts for all four possible zeros. If it is positive, a zero to the right of two would force at least two more zeros counted with multiplicity, since the function is eventually positive.
+
+Direct differentiation gives
+\begin{align}
+ f'(2)&=\frac{(r-1)t^2}{r-t}\,D(r,t,S), \label{slope}\\
+ D(r,t,S)&=\frac{(r-t)(\log S-\log(t^2))}{2(S-t^2)}
+    +\frac{\log t}{t-1}-\frac{r\log r}{t(r-1)} .\notag
+\end{align}
+The first term decreases in $S$ by concavity of the logarithm. The two bounds on $S$ are
+\[
+ S\le r,\qquad S\le t^2+(t-1)(r-t)=(r+1)t-r .
+\]
+They exchange roles at $t=2r/(r+1)$.
+
+\medskip
+\noindent\emph{Below the switch.}
+If $(r+1)t\le2r$, it suffices to prove
+\[
+ D(r,t,(r+1)t-r)=\frac{\log((r+1)t-r)}{2(t-1)}
+                     -\frac{r\log r}{t(r-1)}\ge0.
+\]
+Put $u=(t-1)/t$ and $v=(r-1)/(2r)$, so $0<u\le v$. On $[0,v]$ the function
+\[
+ g(z)=\log(1+rz)-\log(1-z)
+\]
+is concave. Indeed $g'(z)=(1+r)/[(1+rz)(1-z)]$ has increasing denominator there. Now $g(0)=0$, $g(v)=\log r$ and $g(u)=\log((r+1)t-r)$. The desired inequality says $g(u)/u\ge g(v)/v$.
+
+\medskip
+\noindent\emph{Above the switch.}
+If $(r+1)t\ge2r$, then
+\[
+ D(r,t,r)=\frac{(r+1)t-2r}{r-t^2}
+ \left(\frac{(r+t)\log r}{2t(r-1)}-\frac{\log t}{t-1}\right).
+\]
+The expression in parentheses vanishes at $r=t^2$ and increases thereafter for fixed $t$. In fact the derivative of $(r+t)\log r/(r-1)$ has the sign of
+\[
+ (r+t)(r-1)-r(1+t)\log r .
+\]
+This is nonnegative because $\log r\le(r-1)/\sqrt r$ and
+$r+t-\sqrt r(1+t)=(\sqrt r-t)(\sqrt r-1)\ge0$. For the log bound differentiate $x-x^{-1}-2\log x$ from $1$ to $\sqrt r$.
+
+Thus $f'(2)\ge0$ throughout the interval, proving the claim. Equation~\eqref{balance} now gives the asserted strict increase. Direct substitution gives the endpoint $q=2$.
+\end{proof}
+
+\subsection{Completion of the tensor comparison}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Consider the right side of \eqref{compare}. If $\tau\le\sqrt m\,n$ both terms $H_u$ are fixed for fixed $n$, so we may increase $\tau$ to $\sqrt m\,n$. The resulting ratio is $F_\eta(\infty)$. For $\tau>\sqrt m\,n$ and $r\ge R_p$ the ratio is $F_\eta(r)$ since $R_p\ge R_q$. This finishes the proof for $m=1/2$. Let $m<1/2$ and set $c=\gamma_p$.
+
+For $R_q\le r\le R_p$, take $y=1$ by homogeneity. In the notation of Lemma~\ref{secant}, the ratio equals
+\begin{equation}\label{switch}
+ \frac{\eta M_q(r)+(1-\eta)t^q}{S^{q/2}}
+ =1+\left(1-\frac{t^q}{S^{q/2}}\right)
+ \left(\eta\,\frac{M_q(r)-t^q}{S^{q/2}-t^q}-1\right).
+\end{equation}
+The first parenthesis is positive and increasing since $(r-1)/t$ is increasing. By the lemma the second is nondecreasing. Thus wherever the ratio exceeds one it is bounded above by its value at $R_p$, which is $F_\eta(R_p)$.
+
+Finally, if $1\le r\le R_q$ put $w=v^2/(\tau^2+c v^2)$. The ratio is
+\[
+ \eta(1+(\gamma_q-c)w)^{q/2}+(1-\eta)(1-cw)^{q/2}.
+\]
+This is convex in $w$, which varies from zero to its value at $R_q$. The endpoints have already been bounded by $\max\{1,F_\eta(R_p)\}$. Combining the three ranges proves the upper bound with the restricted maximum. The matching tests are diagonal inputs taking value $r$ at a unit eigenvector of mass $m$ and $1$ on its orthogonal complement, tensored with a norming input for $\Omega$. Iteration gives the assertion for products and hence the tensor part of Theorem~\ref{critical}.
+\end{proof}
+
+For $m<1/2$ and $q>2$ the critical ratio $r_*$ in \eqref{root} is strictly larger than $R_p$. Indeed equality at $R_p$ would make the second parenthesis of \eqref{switch} vanish there with positive derivative. The two expressions for the input moment have matching derivatives at $R_p$, as follows from differentiating $M_p(r)^{2/p}$ and substituting $r=R_p$. Thus $F_\eta$ would also have positive derivative at its maximum. For $q=2$ and $p<2$ one has $r_*=R_p$ and $\theta_{p,2}(m)=\gamma_p$ since $F_{\gamma_p}(R_p)=1$ and $F_{\gamma_p}'(R_p)=0$ by the same matching of derivatives. Apply Proposition~\ref{shape}.
+
+\section{Rank-one tests and limiting norms}\label{asymptotics}
+
+We prove Theorem~\ref{asy}. There are two parts to the argument. A small atom forces competing two-point tests to have a large ratio of values, by the contact bound. Even on a balanced space, a high output moment forces the same conclusion by suppressing small ratios exponentially.
+
+\subsection{A uniform bound for rare atoms}
+
+Suppose first $1<p\le2\le q$ with $p<q$. It suffices to test \eqref{theta} for $r\ge R_p$ by Theorem~\ref{main}. Put $u=1-1/p$. With $s=t(r)/M_p(r)^{1/p}$, the candidate threshold at $r$ is bounded below by
+\begin{equation}\label{simple}
+ \frac{1-s^q}{M_q(r)/M_p(r)^{q/p}-s^q}\ge \frac{1-s^q}{M}.
+\end{equation}
+Indeed a vector of unit $p$-norm on the two atoms has maximum at most $m^{-1/p}$, giving the bound $M$ on its $q$th moment.
+
+For $m<1/2$, $s$ decreases in $r$ by differentiation. At $r=R_p$ its value is
+\[
+ s_0=(1-m)L^{-u}+m L^u .
+\]
+This exact formula avoids a loss near $p=1$. Put $z=L^{-u}$. Then
+\[
+ 1-s_0=(1-z)\frac{L-1/z}{1+L}
+ \ge (1-m^u)\frac{\log L}{\log(1/m)}\frac{L-\sqrt L}{1+L}.
+\]
+Here $1/z\le\sqrt L$ and $1-e^{-x}$ is concave for $x\ge0$. Write $\lambda_m$ for the product of the last two fractions. Concavity of $1-(1-x)^q$ gives $1-s^q\ge\lambda_m(1-m^{uq})$. Since $B/M=m^{q-1}\le m$, we have proved the explicit bound
+\begin{equation}\label{lambda}
+ (1-m)\lambda_m\le a_{p,q}(\sigma)/U\le1 .
+\end{equation}
+Its left side tends to one independently of both exponents.
+
+\subsection{The other two regimes}
+
+It remains to consider $m\ge\epsilon>0$. If $q/p\to\infty$, then $q\to\infty$. Allow $p$ to vary in $(1,2]$ and rescale the two values to $1,y$ with $0\le y<1$. Denote their weighted power means by $A_j=(m+(1-m)y^j)^{1/j}$ and set $s=A_1/A_p$.
+
+First consider any sequence with $y\to0$. Then
+\begin{equation}\label{continuity}
+ \frac{1-s}{1-m^{1-1/p}}\to1
+\end{equation}
+uniformly for the parameters under consideration. In fact the quotient extends continuously to $p=1$ by dividing numerator and denominator by $p-1$ and integrating their $p$ derivatives. Those derivatives are continuous up to $y=0$, since $y^p\log y$ extends by zero uniformly for $p\ge1$. The extended denominator at $p=1$ is $\log(1/m)\ge\log2$. The extended quotient at $y=0$ equals one. By concavity as above, $1-s^q\ge(1-o(1))(1-B)$. Thus \eqref{simple} gives the required lower bound, since $B/M\to0$.
+
+If instead $y\ge\delta_0>0$, write $V_0=m(1-m)(1-y)^2$. Taylor's formula on $[y,1]$ gives
+\[
+ A_q^q-A_1^q\le\tfrac12 q(q-1)V_0,\qquad
+ A_p^q-A_1^q\ge A_p^{q-p}(A_p^p-A_1^p)
+ \ge\tfrac12 p(p-1)A_p^{q-p}V_0 .
+\]
+Also $1-B\le q(p-1)\log(1/\epsilon)$ and
+$A_p^p/m\ge1+\delta_0^2$. It follows that
+\[
+ \frac{A_p^q-A_1^q}{U(A_q^q-A_1^q)}
+ \ge \frac{1-m^{q-1}}{q^3\log(1/\epsilon)}
+ (1+\delta_0^2)^{q/p-1}\longrightarrow\infty .
+\]
+The two subsequence alternatives exhaust the high-moment regime.
+
+If $q/p\to1$, then $p,q\to2$ in the crossing range. The ratio $(A_p^q-A_1^q)/(A_q^q-A_1^q)$ tends to one uniformly. To see this, cancel $(1-y)^2$ near $y=1$ by Taylor's formula. The continuous limiting quotient there is $(p-1)/(q-1)$ and the canceled denominator at $p=q=2$ is $m(1-m)$, bounded away from zero. On the rest of the compact interval, continuity suffices. Also $U\to1$.
+
+\subsection{The transfer to higher input exponents}\label{transfer}
+
+Let $2<p\le q<\infty$ and put $k=2q/p$. For states $\sigma_i$ with retention probabilities $\eta_i$, write $\Phi=\bigotimes_i\calE_{\sigma_i}$, $\rho=\bigotimes_i\sigma_i$ and $\omega=\bigotimes_i\omega_{\eta_i}$. Weighted interpolation gives
+\begin{equation}\label{interp}
+ \nn{\calJ_{\omega,q}\Phi\calJ_{\rho,p}^{-1}}
+ \ \le\ \N{\calJ_{\omega,k}\Phi\calJ_{\rho,2}^{-1}}{2\to k}^{2/p}.
+\end{equation}
+Indeed, on $0\le\Re z\le1$ apply Schatten interpolation to the analytic family
+\[
+ X\longmapsto\omega^{z/(2k)}
+ \Phi\!\left(\rho^{-z/4}X\rho^{-z/4}\right)\omega^{z/(2k)} .
+\]
+At the left boundary unital complete positivity gives operator norm one. At the right boundary imaginary powers are unitary on both sides, so the $2\to k$ norm is the right-hand norm in \eqref{interp}. Evaluation at $z=2/p$ proves the estimate. For completeness the usual three-lines proof takes unit test matrices $X=U|X|$ in $S_p$ and $V=W|V|$ in $S_{q'}$, inserts $U|X|^{pz/2}$ for the input and pairs the result by trace with $|V|^{q'(1-z/k)}W^*$. Powers vanish on the kernels. The boundary test norms are one by construction.
+
+Consequently $a_{p,q}\ge a_{2,k}$. The corresponding parameter $M$ is unchanged and $B$ is replaced by $\widetilde B=m^{q/p}$. The projection threshold $\widetilde U=(1-\widetilde B)/(M-\widetilde B)$ is at least $(1-m)/M$, while $U\le1/M$. Thus \eqref{lambda} for $(2,k)$ gives a relative lower bound $(1-m)^2\lambda_m$ for $p>2$. For $q/p\to\infty$ both $B$ and $\widetilde B$ tend uniformly to zero, since $B\le\widetilde B$. For $q/p\to1$ with $m\ge\epsilon$, both thresholds tend to one. These arguments include the endpoint $p=q$ by contractivity.
+
+\subsection{The norm at all retention probabilities}
+
+In the crossing range write $a=a_{p,q}(\sigma)$. The one-site $q$th power is convex in $\eta$, equals one up to $a$ and equals $M$ at one. On $[a,1]$ it lies below the chord between these endpoint values. The difference between that chord and $F_\eta(\infty)=\eta M+(1-\eta)B$ is at most its value at $a$, namely
+\[
+ 1-F_a(\infty)=(1-B)(1-a/U)=o(1).
+\]
+When $a=1$ use the constant test directly. By Theorem~\ref{main}, the $q/n$ power of the product norm is exactly the one-site $q$th power. For $p>2$, \eqref{interp} gives an upper bound by the same expression with $B$ replaced by $\widetilde B$ and the lower bound follows by simple tensors. Both terms $B,\widetilde B$ vanish when $m\to0$ or $q/p\to\infty$. In the remaining case $M\to1$ and both maxima tend to one. This proves Theorem~\ref{asy}.
+
+\subsection{What remains open}
+
+At $p=3$, $q=6$ on uniform qubits, \eqref{interp} gives the sufficient retention $1/3$. The one-bit threshold is $2/5$. The latter value is sharp on three qubits \cite{three}, while \cite{local} treats neighborhoods of scalar inputs uniformly in the number of qubits. The unrestricted all-power problem above two remains open here. The input argument in Lemma~\ref{dual} uses $p'\ge2$ precisely when it invokes the weighted block inequality on the dual array.
+
+\Needspace{8\baselineskip}
+\section*{Verification}
+
+The Lean development accompanying this version formalizes Lemma~\ref{secant} for $q>2$, including the derivative factorization, the two logarithmic estimates and the sign argument for exponential sums. Its final statement is \texttt{Flag.increases}. The case $q=2$ is immediate by expansion. The remaining scalar results and the matrix arguments are proved in the text. Numerical tests in the accompanying files are independent diagnostics.
+
+\appendix
+\section{An integer moment comparison for other maps}\label{exact}
+\label{majsec}
 
 Write $\mathsf B_u(X)=(\N{X_{ij}}{u})_{ij}$. An entrywise positive map is a linear map between matrix algebras whose coefficients in some input and output systems of matrix units are real and nonnegative. We fix such bases when they exist. The next argument extends the moment method of King, Nathanson and Ruskai \cite[Theorem~2]{knr}. The point is to make two moment estimates, one at the output and one in the dual of the input space.
 
@@ -540,7 +654,7 @@ The penultimate step is trace H\"older. We never need $R$ to be positive semidef
 If $p'$ is odd and $q$ even, apply the result to $\Phi^*,\Omega^*$ at exponents $q'\to p'$. Both positivity properties pass to the adjoint. Duality gives the upper bound in \eqref{epeq}, and simple tensors give the reverse bound in all cases.
 \end{proof}
 
-In an eigenbasis of $\sigma$, \eqref{T} shows that $T_\eta$ is entrywise positive. Theorem~\ref{ep} and Section~\ref{one} give the first case of \eqref{exactint}. The theorem also applies to generalized depolarizing channels in weighted coordinates, since their retained and reset terms have nonnegative coefficients in the same basis.
+Formula \eqref{T} makes $T_\eta$ entrywise positive in an eigenbasis of $\sigma$. Theorem~\ref{ep} thus gives another argument for the corresponding integer cases of \eqref{factor}. It also applies to weighted depolarizing channels, whose retained and reset terms have nonnegative coefficients in the same basis.
 
 \subsection{Why the parity condition appears}
 
@@ -567,89 +681,14 @@ For odd integral $r$, let $n=r+2$ and $A$ again be the cycle adjacency matrix. P
 
 The proposition concerns the majorant step. Whether \eqref{epeq} extends to further exponents is a separate question.
 
-\subsection{Real exponents and a separated spectrum}
-
-We record the quadratic block bound used in the companion work on depolarization \cite{separated}. We include its proof to specify the constants. For $u>1$ set $c_u=(u-1)2^{2/u-1}$. If $X\ge0$ has blocks indexed by groups $g,h$, then
-\begin{equation}\label{quad}
- \N{X}{u}^2
- \ \le\ \left(\sum_g\N{X_{gg}}{u}^u\right)^{2/u}
-       +c_u\sum_{g\ne h}\N{X_{gh}}{u}^2 \qquad (u\ge2),
-\end{equation}
-with the reverse inequality for $1<u\le2$.
-
-For two groups, King's compression theorem \cite[Theorem~1]{king} bounds the norm from above for $u\ge2$ and below for $u\le2$ by the norm of the positive matrix of block norms. Unequal group sizes can be padded with zeros. For a positive scalar matrix with diagonal $x,y$ and off-diagonal $\sqrt w$, write $\lambda_\pm$ for its eigenvalues and $F$ for the square of its Schatten $u$-norm. Differentiating gives
-\[
- F'(w)=2(u-1)F^{1-u/2}\int_0^1
- (t\lambda_++(1-t)\lambda_-)^{u-2}\,dt .
-\]
-The average of the $u$th power of the affine function is at most $F^{u/2}/2$ by convexity. Jensen's inequality for the power $(u-2)/u$ now gives $F'(w)\le2c_u$ for $u\ge2$, and the reverse for $u\le2$. Integration and continuity prove \eqref{quad} for two groups.
-
-Split off one group at a time. Inserting a nonnegative increment in $v$ in $(a^{u/2}+v^{u/2})^{2/u}$ increases the result by at most the increment when $u\ge2$ and by at least the increment when $u\le2$. Apply this fact to the remaining diagonal block and \eqref{blocks} to the off-diagonal row. This proves \eqref{quad} by induction.
-
-We now group the first two eigenvalues of $\sigma$ together and leave the others as singletons, unless $m$ occurs at least three times. In the latter case we group the entire lowest eigenspace together and leave the remaining eigenvalues as singletons. Write $G$ for the first group, $h=|G|$, and assume $\nn{\Omega}=1$, $Z\ge0$, $\N Zp=1$.
-
-We claim that there is a positive block diagonal matrix $K$ on $A$ with
-\begin{equation}\label{claim}
- \N{K_{gg}}p\le\N{Z_{gg}}p,\quad
- \N{Y_{gg}}q\le\N{(DKD)_{gg}}q,\quad
- \N{\Omega(P_pZ)}q\le\tr\sigma^{1/p'}K .
-\end{equation}
-Use $K_{ii}=\N{Z_{ii}}p$ on singletons. If $h=2$, put $K_{GG}=\mathsf B_p(Z_{GG})$. This is positive by King's theorem, which gives the input estimate. The output estimate follows by the same theorem at $q$, using $\N{\Omega(Z_{ij})}q\le\N{Z_{ij}}p$. Here increasing nonnegative entries of a positive two-by-two matrix, with the final matrix also positive, increases its Schatten $q$-norm. First increase the diagonal in positive order, then spread the eigenvalues at constant sum by increasing the off-diagonal. The erased norm is bounded by the triangle inequality.
-
-For $h\ge3$, we use Fang's comparison and the argument of \cite[Appendix~B]{fang}. Given an $h\times h$ block array $U$ and $1<r\le2$, write $B=\mathsf B_r(U)$, $n=\HS B$, and let $x_r(U)$ be the unique nonnegative vector $(a,b_0,\ldots,b_0)$ with $a\ge b_0$, Euclidean norm $n$ and sum $\max\{n,\tr B\}$. By \cite[Theorem~3.1]{fang},
-\[
- \N{x_r(U)}{\ell_r}\le\N Ur .
-\]
-For another array $W$ with the same number of blocks and $1<v\le2$ write $C=\mathsf B_v(W)$. Then
-\[
- \sum_{i,j}B_{ij}C_{ij}\le x_r(U)\cdot x_v(W).
-\]
-Indeed for nonzero arrays let $\theta,\phi$ be the Frobenius angles of $B,C$ with $I/\sqrt h$. The left side is bounded by $n\HS C\cos(\theta-\phi)$ by orthogonal projection. The corresponding angles of the vectors with the normalized constant vector are clipped from above at $\arccos(1/\sqrt h)$, so their difference decreases in absolute value. Their remaining components are nonnegative multiples of the same vector.
-
-Put $K_{GG}=\di(x_p(Z_{GG}))$. Its trace dominates the sum of the diagonal block norms, so the flag estimate follows since $\sigma_{GG}=mI$. Testing $Y_{GG}$ against $W$ of $q'$-norm one gives
-\[
- |\tr W^*Y_{GG}|
- \le m^{-\delta}\, x_p(Z_{GG})\cdot x_{q'}(W)
- \le m^{-\delta}\N{K_{GG}}q=\N{(DKD)_{GG}}q .
-\]
-This proves \eqref{claim}. In the tracial case $G$ comprises all coordinates and \eqref{claim} already proves the upper bound in \eqref{exactint}.
-
-Applying the lower bound in \eqref{quad} to $Z$ and using \eqref{claim} gives
-\begin{equation}\label{budget}
- u=\N{K}{p}^2\le1-c_p\sum_{g\ne h}\N{Z_{gh}}{p}^2 .
-\end{equation}
-For $g\ne h$ at least one group has eigenvalues at least $b$. Thus \eqref{stability} gives
-\[
- \N{Y_{gh}}{q}^2\le(mb)^{-\delta}\N{Z_{gh}}{p}^2.
-\]
-This step is empty if there is only one group. Using \eqref{quad} at the output and then \eqref{budget} gives, for $v=\N{DKD}{q}^2$,
-\begin{equation}\label{qcost}
- \N{Y}{q}^2\le v+L^2\frac{c_q}{c_p}
-              (m/b)^\delta(1-u)\le v+L^2(1-u).
-\end{equation}
-The last inequality is precisely where condition \eqref{sepcond} enters.
-
-It remains to charge this increment only to the retained block. Since $v\le L^2 u$ and $q/2\ge1$,
-\[
- [v+L^2(1-u)]^{q/2}-v^{q/2}\le L^q(1-u^{q/2}).
-\]
-Write $N=\mathfrak n_{p,q}(m,\eta)$. The one-site estimate applied to $K$ bounds the contribution of $v^{q/2}$ and the erased block together by $N^q u^{q/2}$. The remaining contribution is at most $\eta L^q(1-u^{q/2})$. The least-mass projection gives $\eta L^q\le N^q$. Summing proves \eqref{exactint}, with equality on simple tensors, and completes the proof of Theorem~\ref{integer}.
-
-\subsection{What remains open}
-
-For spectra with three close but distinct smallest eigenvalues, \eqref{sepcond} can fail. Theorem~\ref{main} controls the relative gap between the one-site threshold and the all-power threshold for small $m$, even in that case. Exact agreement for a general nontracial state remains open here. Even for a uniform qubit the transfer in \eqref{interp} can lose a fixed factor. At $(p,q)=(3,6)$ it gives $\eta\le1/3$ from $(2,4)$, while \eqref{twoatom} permits $2/5$. This is the gap in the three-qubit problem highlighted by Yu \cite{yu}.
-
 \section*{Acknowledgment}
-Zirun Nie set the research objective and asked for a comparison with prior work and careful verification. Astra, an OpenAI Codex assistant, selected the problem, developed the proofs, traced the earlier results, wrote the manuscript and implemented the numerical checks. The checks concern finite examples. The proofs have not been formalized.
+Zirun Nie set the research objective and requested a comparison with the original problems. Astra, the OpenAI Codex assistant, selected the erasure problem, developed the arguments in both versions, checked the literature, wrote the manuscript, formalized the secant inequality in Lean and ran the verification programs. The question that led to this revision was how to use two block estimates when only one has reached its exact two-point values.
 
 \Needspace{10\baselineskip}
 \begin{thebibliography}{99}
+\setlength{\itemsep}{1bp}
+\setlength{\parsep}{0bp}
 \raggedright
-
-\bibitem{ando}
-T. Ando,
-\href{https://doi.org/10.1007/BF01418338}{Comparison of norms $|||f(A)-f(B)|||$ and $|||f(|A-B|)|||$},
-\emph{Math. Z.} 197 (1988), 403--409.
 
 \bibitem{araki}
 H. Araki,
@@ -658,12 +697,6 @@ H. Araki,
 
 \bibitem{aud}
 K. M. R. Audenaert, \href{https://arxiv.org/abs/math/0702186v2}{On a norm compression inequality for $2\times N$ partitioned block matrices}, arXiv:math/0702186v2 (2007).
-
-\bibitem{bcl}
-K. Ball, E. A. Carlen and E. H. Lieb,
-Sharp uniform convexity and smoothness inequalities for trace norms,
-\emph{Invent. Math.} 115 (1994), 463--482.
-
 \bibitem{bao}
 Z. Bao, Y. Dong, F. Ou and P. Yao,
 \href{https://arxiv.org/abs/2311.14321v2}{Hypercontractivity for quantum erasure channels via variable multipartite log-Sobolev inequality},
@@ -680,12 +713,6 @@ arXiv:2606.17729v3 (2026).
 
 \bibitem{fang}
 K. Fang, \href{https://arxiv.org/abs/2610.00187v2}{Entanglement cost of quantum depolarization}, arXiv:2610.00187v2 (2026).
-
-\bibitem{king}
-C. King,
-\href{https://arxiv.org/abs/quant-ph/0302069}{Inequalities for trace norms of $2\times2$ block matrices},
-\emph{Commun. Math. Phys.} 242 (2003), 531--545.
-
 \bibitem{knr}
 C. King, M. Nathanson and M. B. Ruskai,
 \href{https://arxiv.org/abs/quant-ph/0409181}{Multiplicativity properties of entrywise positive maps},
@@ -695,16 +722,17 @@ arXiv:quant-ph/0409181v2 (2004).
 C. Nair and Y. N. Wang,
 \href{https://chandra.ie.cuhk.edu.hk/pub/papers/HC/BEC.pdf}{Evaluating hypercontractivity parameters using information measures},
 \emph{Proc. IEEE Int. Symp. Inform. Theory} (2016), 570--574.
+\bibitem{vone}
+Z. Nie, \href{https://github.com/GhoulRabbit/quantum-erasure-hypercontractivity/tree/v1.0}{Sharp asymptotics for quantum erasure hypercontractivity}, first version of this paper, 16 December 2026.
 
-\bibitem{separated}
-Z. Nie, Sharp tensorization for quantum depolarization with a separated lower spectrum, companion manuscript (15 December 2026), Section~2.
+\bibitem{reset}
+Z. Nie, \href{https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v3.0}{Exact hypercontractivity for generalized quantum depolarization}, version 3.0, 17 December 2026.
 
-\bibitem{ricard}
-\'E. Ricard, \href{https://arxiv.org/abs/1907.02492}{An extension of inequalities by Ando}, arXiv:1907.02492 (2019).
+\bibitem{three}
+Z. Nie, \href{https://ghoulrabbit.github.io/three-qubit-erasure/}{Sharp hypercontractivity for erasure on three qubits}, version 1.0, 16 December 2026.
 
-\bibitem{rx}
-\'E. Ricard and Q. Xu,
-\href{https://arxiv.org/abs/1405.0431}{A noncommutative martingale convexity inequality}, \emph{Ann. Probab.} 44 (2016), 867--882.
+\bibitem{local}
+Z. Nie, \href{https://ghoulrabbit.github.io/local-hypercontractivity/}{The local radius of hypercontractivity under tensor powers}, version 1.0, 16 December 2026.
 
 \bibitem{watrous}
 J. Watrous,
@@ -715,9 +743,8 @@ J. Watrous,
 P. Wolff,
 \href{https://www.impan.pl/shop/en/publication/transaction/download/product/89623}{Hypercontractivity of simple random variables},
 \emph{Studia Math.} 180 (2007), 219--236.
-
 \bibitem{yu}
-Y. Yu, \href{https://doi.org/10.5281/zenodo.24571399}{Hypercontractivity for qubit erasure channels}, Zenodo technical note (26 November 2026), doi:10.5281/zenodo.24571399.
+Y. Yu, \href{https://doi.org/10.5281/zenodo.24658452}{Hypercontractivity for qubit erasure channels}, technical note, version 1.1, 29 November 2026, doi:10.5281/zenodo.24658452.
 
 \end{thebibliography}
 \end{document}

@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite this preprint."
 type: generic
-title: "Sharp asymptotics for quantum erasure hypercontractivity"
+title: "Exact tensorization for weighted quantum erasure"
 authors:
   - family-names: Nie
     given-names: Zirun
-version: "1.0"
-date-released: "2026-12-16"
+version: "2.0"
+date-released: "2026-12-17"
 url: "https://ghoulrabbit.github.io/quantum-erasure-hypercontractivity/"
 repository-code: "https://github.com/GhoulRabbit/quantum-erasure-hypercontractivity"

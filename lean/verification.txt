@@ -1,0 +1,65 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+Erasure/Signs.lean  SHA-256 84b629aa1510d06608bfb6a694e4b68f419f7a84e62a5be72a8fd9ef0351c737
+Erasure/Five.lean  SHA-256 3a9f5a62db84193f5fa277df6721c5e355dff55355660dc938f6e16d2eda5ac8
+Erasure/Chords.lean  SHA-256 12972a3bcfaa129ba401690841735db0d62e28b905fde07a44a2f601523161a5
+Erasure/Low.lean  SHA-256 b96b766ec7875e35ec66cff6e30f3ec16691e6d851fb5b75e74bc31b9cf7220e
+Erasure/High.lean  SHA-256 acbdb1e85ed3cfb61eeaeaf375ef900d97835420b088c04ed6da9a55abeda89b
+Erasure/Slope.lean  SHA-256 ab87c88e78a7b9722cab7599ac49db554d4f5f1c898fe06eee2b243a598d8a41
+Erasure/Residual.lean  SHA-256 bcf3d9b19af6adeaec1d8df3582635841d8401e15bf9b55726e1c118dc8875a8
+Erasure/SignTest.lean  SHA-256 e23ecbc84b36a26b22300cc7f0c912d849e4c071b282b511e3f83a1e0805c392
+Erasure/Bounds.lean  SHA-256 97c964bb99efa28d3fa7026e3abe89be08860464403d978c2f0c06a186d41a82
+Erasure/Derivatives.lean  SHA-256 6e0f140d0f397fd7e5ca46177e3e27ba9075479277d87dcf6dd53041cc4eaaeb
+Erasure/Balance.lean  SHA-256 3778cc175bb38c43ab94cab4def997e2506496e66ec8f67a3e628273892550a0
+Erasure/Secant.lean  SHA-256 8d1aa4704670faf2d5d7e4560f1f7ac3caa70da4f95e223a7810a936db10f0bf
+Erasure.lean  SHA-256 a225ca5fa100b592a17308d519cea74404407704e7ca5a07c7994758fc08b7fc
+
+Flag.Next.rescale  [Classical.choice, Quot.sound, propext]
+Flag.Next.middle  [Classical.choice, Quot.sound, propext]
+Flag.Next.between  [Classical.choice, Quot.sound, propext]
+Flag.Next.up  [Classical.choice, Quot.sound, propext]
+Flag.Next.down  [Classical.choice, Quot.sound, propext]
+Flag.propagation  [Classical.choice, Quot.sound, propext]
+Flag.lead  [Classical.choice, Quot.sound, propext]
+Flag.shift  [Classical.choice, Quot.sound, propext]
+Flag.Next.plus  [Classical.choice, Quot.sound, propext]
+Flag.pop  [Classical.choice, Quot.sound, propext]
+Flag.five  [Classical.choice, Quot.sound, propext]
+Flag.rises  [Classical.choice, Quot.sound, propext]
+Flag.chord  [Classical.choice, Quot.sound, propext]
+Flag.logChord  [Classical.choice, Quot.sound, propext]
+Flag.logRatio  [Classical.choice, Quot.sound, propext]
+Flag.bendChord  [Classical.choice, Quot.sound, propext]
+Flag.lowLog  [Classical.choice, Quot.sound, propext]
+Flag.top  [Classical.choice, Quot.sound, propext]
+Flag.highNumerator  [Classical.choice, Quot.sound, propext]
+Flag.highLog  [Classical.choice, Quot.sound, propext]
+Flag.lowerScale  [Classical.choice, Quot.sound, propext]
+Flag.atChord  [Classical.choice, Quot.sound, propext]
+Flag.atSquare  [Classical.choice, Quot.sound, propext]
+Flag.slopeSign  [Classical.choice, Quot.sound, propext]
+Flag.doubled  [Classical.choice, Quot.sound, propext]
+Flag.pair  [Classical.choice, Quot.sound, propext]
+Flag.roots  [Classical.choice, Quot.sound, propext]
+Flag.slope  [Classical.choice, Quot.sound, propext]
+Flag.leading  [Classical.choice, Quot.sound, propext]
+Flag.split  [Classical.choice, Quot.sound, propext]
+Flag.positive  [Classical.choice, Quot.sound, propext]
+Flag.limits  [Classical.choice, Quot.sound, propext]
+Flag.contactFormula  [Classical.choice, Quot.sound, propext]
+Flag.divdiff  [Classical.choice, Quot.sound, propext]
+Flag.powerDeriv  [Classical.choice, Quot.sound, propext]
+Flag.dMean  [Classical.choice, Quot.sound, propext]
+Flag.dSize  [Classical.choice, Quot.sound, propext]
+Flag.dExcess  [Classical.choice, Quot.sound, propext]
+Flag.dCost  [Classical.choice, Quot.sound, propext]
+Flag.denom  [Classical.choice, Quot.sound, propext]
+Flag.balance  [Classical.choice, Quot.sound, propext]
+Flag.ratioExp  [Classical.choice, Quot.sound, propext]
+Flag.pointwise  [Classical.choice, Quot.sound, propext]
+Flag.increases  [Classical.choice, Quot.sound, propext]
+
+12 proof modules, one aggregate import, 44 theorems.
+Exit status 0.

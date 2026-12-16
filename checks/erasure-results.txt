@@ -1,0 +1,15 @@
+attainment 360
+dual input 3456
+erased upper 3456
+joint envelope 16590
+monotone secant 1300
+partner bound 3456
+retained upper 3456
+scalar maximum 61920
+second contact 35
+sharp tensor 216
+stationary crossing 63
+threshold lower 72
+threshold upper 72
+weights 6
+All 94458 checks passed.

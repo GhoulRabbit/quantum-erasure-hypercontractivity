@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sharp asymptotics for quantum erasure hypercontractivity · Zirun Nie</title>
-<meta name="description" content="Optimal retention probabilities for tensor powers of quantum erasure channels, including qudits, nontracial states and entrywise positive maps.">
-<meta name="citation_title" content="Sharp asymptotics for quantum erasure hypercontractivity">
+<title>Exact tensorization for weighted quantum erasure · Zirun Nie</title>
+<meta name="description" content="What is the sharp retention probability for biased quantum erasure? Exact weighted p-to-q norms for 1 &lt; p ≤ 2 ≤ q, arbitrary full-rank states and linear partners. Bao et al. §1.3. 量子擦除的精确超压缩阈值与张量化。">
+<meta name="citation_title" content="Exact tensorization for weighted quantum erasure">
 <meta name="citation_author" content="Nie, Zirun">
-<meta name="citation_publication_date" content="2026/12/16">
+<meta name="citation_publication_date" content="2026/12/17">
 <meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/quantum-erasure-hypercontractivity/paper.pdf">
 <link rel="canonical" href="https://ghoulrabbit.github.io/quantum-erasure-hypercontractivity/">
 <style>
@@ -17,27 +17,27 @@ h1{font-size:clamp(1.75rem,4.3vw,2.5rem)}h2{margin-top:2rem;font-size:1.36rem}
 .by,nav{font: .9rem/1.65 system-ui,sans-serif}nav{padding-bottom:1.2rem;border-bottom:1px solid #ccc}
 a{color:#13545a;text-underline-offset:3px}li{margin:.7rem 0}
 [lang=zh-CN]{font-family:'Songti SC',SimSun,serif}blockquote{margin:0;padding:.9rem 1.1rem;background:#f1f5f5;overflow-wrap:anywhere}
+a{overflow-wrap:anywhere} .result{font-size:1.13em;text-align:center;padding:.4em 0} blockquote{overflow-wrap:anywhere} main{min-width:0}
 </style>
 </head>
 <body>
 <main>
-<h1>Sharp asymptotics for quantum erasure hypercontractivity</h1>
-<p class="by">Zirun Nie · Qiuzhen College, Tsinghua University<br>15 December 2026 · Version 1.0</p>
-<nav><a href="paper.pdf">Read the preprint</a> · <a href="paper.tex">TeX</a> · <a href="verify.py">Numerical checks</a> · <a href="verification.txt">Recorded run</a> · <a href="https://github.com/GhoulRabbit/quantum-erasure-hypercontractivity">Repository</a></nav>
-<h2>How often may a quantum system be retained under erasure?</h2>
-<p>Each site is retained with probability η. Otherwise the observer sees an erasure flag and an observable is replaced by its mean. <a href="https://arxiv.org/pdf/2311.14321v2#page=11">Bao, Dong, Ou and Yao, Section 1.3, Questions 1–4</a> ask for the sharp region, exponents above two, qudit tensorization and bounds with nonstationary weights.</p>
-<p>Let <i>m</i> be the least eigenvalue of the faithful state σ. Write <i>a</i>(<i>p</i>,<i>q</i>;σ) for the largest η giving weighted Schatten <i>p</i>→<i>q</i> contractivity in every tensor power.</p>
-<ul>
-<li>For 1 &lt; <i>p</i> ≤ <i>q</i> &lt; ∞ and <i>q</i> ≥ 2, with <i>p</i> bounded away from one, <i>a</i>(<i>p</i>,<i>q</i>;σ) is asymptotic to <i>m</i><sup><i>q</i>/<i>p</i>−1</sup> as <i>m</i> → 0, <i>q</i>/<i>p</i> → ∞ or <i>q</i>/<i>p</i> → 1. The same holds across two with an arbitrary completely positive auxiliary map normalized in the induced norm.</li>
-<li>The one-site norm with any identity factor equals the classical erasure norm on masses <i>m</i> and 1−<i>m</i>. It multiplies across two with every completely positive auxiliary map for a tracial state by <a href="https://arxiv.org/abs/2610.00187v2">Fang’s comparison</a>. Theorem 1.2 extends this to a class of nontracial spectra.</li>
-<li>For arbitrary spectra the same equality holds when <i>p</i>′ and <i>q</i> are integers at least two and one is even. Theorem 6.2 gives a general multiplicativity result for completely positive maps when one map is entrywise positive, with complete positivity dispensable if both integers are even.</li>
-</ul>
-<p><a href="https://doi.org/10.5281/zenodo.24571399">Yu’s qubit note</a> gives the corrected one-bit criterion across two and records the three-qubit boundary problem at (3,6,2/5), left open here.</p>
-<section lang="zh-CN"><h2>量子擦除通道在多大保留概率下仍具有超收缩性？</h2>
-<p>设参考态的最小特征值为 m。每个量子系统以概率 η 保留，否则输出擦除标记。对 q ≥ 2、1 &lt; p ≤ q，在 p 与 1 保持正距离时，若 m 趋于零、q/p 趋于无穷或趋于一，任意张量幂的最优保留概率都渐近等于 m<sup>q/p−1</sup>。实数指数跨过 2 时，论文给出均匀态及一类非均匀态的精确阈值。另一条一般乘法定理覆盖任意参考态上的一族离散指数，包括 4/3→3 和 3/2→4。</p></section>
-<p>The 6,318 recorded checks concern finite examples. The proofs are analytic and have no Lean formalization. The acknowledgment describes the contributions of Astra.</p>
+<h1>Exact tensorization for weighted quantum erasure</h1>
+<p class="by">Zirun Nie · Qiuzhen College, Tsinghua University<br>17 December 2026 · Version 2.0</p>
+<nav><a href="paper.pdf">Paper</a> · <a href="paper.tex">TeX</a> · <a href="https://github.com/GhoulRabbit/quantum-erasure-hypercontractivity/tree/v2.0/lean">Lean</a> · <a href="https://github.com/GhoulRabbit/quantum-erasure-hypercontractivity/tree/v2.0/checks">Checks</a> · <a href="https://github.com/GhoulRabbit/quantum-erasure-hypercontractivity/tree/v2.0">Repository</a></nav>
+<h2>How often can a quantum site be retained?</h2>
+<p>The flag reveals whether a site was retained or replaced by its mean in a faithful state. Can entanglement across independent sites increase the weighted Schatten norm above the product of the single-site norms?</p>
+<p>For 1 &lt; <i>p</i> ≤ 2 ≤ <i>q</i> &lt; ∞, the norm multiplies exactly, even if the other factor is any complex linear map between rectangular matrix spaces. Each erasure factor needs only two classical values. Give the larger one, <i>r</i> ≥ 1, mass <i>m</i> equal to the smallest eigenvalue of the state. Give the value 1 the remaining mass. Write M<sub>u</sub> = 1 − <i>m</i> + <i>m r</i><sup>u</sup>.</p>
+<p>The threshold for the probability of retention is the infimum over <i>r</i> &gt; 1 of</p>
+<p class="result">(M<sub>p</sub><sup>q/p</sup> − M<sub>1</sub><sup>q</sup>) / (M<sub>q</sub> − M<sub>1</sub><sup>q</sup>).</p>
+<p>If <i>m</i> &lt; 1/2, equation (10) gives the unique minimizing ratio. For eigenvalues 0.05, 0.051, 0.052 and 0.847, the 3/2 to 5/2 threshold is between 0.1248594698875522 and 0.1248594698875523. A <a href="checks/contact.py">rational calculation</a> brackets it. Section 6 gives uniform asymptotics for higher input exponents.</p>
+<h2 lang="zh-CN">量子擦除的保留概率最高可以是多少？</h2>
+<p lang="zh-CN">对任意有限维满秩输入态，若 1 &lt; p ≤ 2 ≤ q &lt; ∞，各位置独立擦除的精确超压缩阈值由最小特征值决定。另一因子还可取任意复线性映射。第 3 节给出阈值的求根公式，第 5 节解决输入和输出两个接触点之间的估计。Lean 核验了引理 5.1 在 q &gt; 2 时的关键单调性。输入指数大于 2 时，一般的全张量幂精确阈值仍有开放情形。</p>
+<h2>Original questions</h2>
+<p>See <a href="https://arxiv.org/abs/2311.14321v2">Bao, Dong, Ou and Yao, Section 1.3</a>, in particular Questions 1, 3 and 4, and <a href="https://arxiv.org/abs/2606.17729v3">Dong et al., Section 1.4</a>. We treat the prescribed input state and its erasure output weight. The weighted block estimate is <a href="https://github.com/GhoulRabbit/separated-quantum-depolarization/tree/v3.0">Theorem 3.1 of the companion paper</a>.</p>
 <h2>Citation</h2>
-<blockquote>Zirun Nie. <i>Sharp asymptotics for quantum erasure hypercontractivity.</i> Version 1.0, 15 December 2026. https://ghoulrabbit.github.io/quantum-erasure-hypercontractivity/</blockquote>
+<blockquote>Zirun Nie. “Exact tensorization for weighted quantum erasure.” Version 2.0, 17 December 2026. https://github.com/GhoulRabbit/quantum-erasure-hypercontractivity/tree/v2.0</blockquote>
+<p><a href="CITATION.cff">CITATION.cff</a> · <a href="https://github.com/GhoulRabbit/quantum-erasure-hypercontractivity/tree/v1.0">Version 1.0, Sharp asymptotics for quantum erasure hypercontractivity</a> · <a href="lean/README.md">Scope of verification</a></p>
 </main>
 </body>
 </html>
