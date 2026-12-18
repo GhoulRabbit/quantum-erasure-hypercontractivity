@@ -1,17 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype,needspace}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=5000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -42,14 +36,21 @@
 \newcommand{\Ex}{\mathbb E}
 \newcommand{\Var}{\operatorname{Var}}
 \hypersetup{pdftitle={Exact tensorization for weighted quantum erasure},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\tolerance=1800
+\setlength{\emergencystretch}{4em}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Exact tensorization for weighted\\quantum erasure\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-17 December 2026 \quad Version 2.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Exact tensorization for weighted quantum erasure\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.0, 17 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 A quantum erasure reveals either the input observable or its mean in a prescribed state. We compute its weighted Schatten $p\to q$ norm for $1<p\le2\le q<\infty$, even in tensor product with any linear map between matrix spaces. The answer is the classical norm on two atoms, the smaller of mass equal to the least eigenvalue of the state. For unequal masses we locate the sharp threshold by an equation with a unique nonconstant solution. The proof compares the input and the retained output by two quadratic bounds with different contact points. A monotone quotient of Jensen differences shows that the interval between the contacts cannot raise the norm. For $2<p\le q$ the same comparison after interpolation yields sharp asymptotics. In all three limiting regimes the rank-one test gives a uniform relative equivalent, including when $p$ tends to one.
 
